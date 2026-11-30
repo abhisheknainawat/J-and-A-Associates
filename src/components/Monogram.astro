@@ -1,0 +1,6 @@
+---
+/** Placeholder mark until the firm supplies its logo as a vector file. */
+interface Props { size?: 'md' | 'lg' }
+const { size = 'md' } = Astro.props;
+---
+<span class:list={['monogram', size === 'lg' && 'monogram--lg']} aria-hidden="true">J<span>&amp;</span>A</span>

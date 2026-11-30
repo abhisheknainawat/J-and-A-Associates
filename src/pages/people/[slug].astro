@@ -1,0 +1,70 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import PersonCard from '@/components/PersonCard.astro';
+import Particulars from '@/components/Particulars.astro';
+import Tbc from '@/components/Tbc.astro';
+import { site } from '@/config/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((person) => ({ params: { slug: person.id }, props: { person, all } }));
+}
+
+interface Props { person: CollectionEntry<'people'>; all: CollectionEntry<'people'>[] }
+const { person, all } = Astro.props;
+const d = person.data;
+const others = all.filter((p) => p.id !== person.id);
+const words = d.name.split(' ');
+const initials = (words[0][0] + words[words.length - 1][0]).toUpperCase();
+const summary = [d.designationConfirmed ? d.designation + (d.courts?.length ? `, ${d.courts[0]}` : '') : null, d.practiceSummary ? `Practises in ${d.practiceSummary.toLowerCase()}` : null]
+  .filter(Boolean).join('. ');
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: d.name,
+  ...(d.designationConfirmed ? { jobTitle: d.designation } : {}),
+  worksFor: { '@id': `${site.url}/#firm` },
+  url: new URL(`/people/${person.id}`, site.url).href,
+};
+---
+<BaseLayout title={d.name} description={`${d.name}${d.designationConfirmed ? `, ${d.designation}` : ''} — ${site.name}, ${site.address.city}.`} jsonLd={[personLd]}>
+  <PageHeader title={d.name} crumbs={[{ label: 'People', href: '/people' }]}>
+    <dl class="meta-row meta-row--center" data-reveal>
+      <div><dt>Designation</dt><dd>{d.designation}{!d.designationConfirmed && <> <Tbc label="Title" what={`designation of ${d.name}`} /></>}</dd></div>
+      {d.courts && <div><dt>Court</dt><dd>{d.courts[0]}</dd></div>}
+      {d.practiceSummary && <div><dt>Practice</dt><dd>{d.practiceSummary}</dd></div>}
+    </dl>
+  </PageHeader>
+
+  <section class="section inner" style="padding-bottom: 0">
+    <div class="grid-12" style="align-items: start">
+      <div style="grid-column: 1 / span 5" data-reveal>
+        <div class="portrait">
+          {d.portrait
+            ? <Image src={d.portrait} alt={`Portrait of ${d.name}`} widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 40vw" loading="eager" />
+            : <><span class="portrait__initials" aria-hidden="true">{initials}</span><span class="portrait__note"><Tbc label="Portrait to commission" what={`portrait of ${d.name}`} /></span></>}
+        </div>
+      </div>
+      <div style="grid-column: 7 / -1" class="stack" data-reveal>
+        <h2 class="text-default muted">Professional particulars</h2>
+        {summary && <p class="heading-5">{summary}.</p>}
+        <div style="margin-top: var(--space-4)"><Particulars person={person} /></div>
+        <p class="note">These are the particulars the proviso to Rule 36 of the Bar Council of India Rules permits on advocates' websites. The firm does not publish ratings, case results or client names.</p>
+      </div>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="section inner" aria-labelledby="colleagues-title">
+      <SectionTitle label="The advocates" title="People" id="colleagues-title" action={{ href: '/people', label: 'All people' }} />
+      <ul class="card-grid card-grid--3" role="list">
+        {others.map((p) => <li><PersonCard person={p} showNote={false} /></li>)}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

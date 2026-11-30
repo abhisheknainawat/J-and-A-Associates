@@ -1,0 +1,33 @@
+---
+/** Centred inner-page header: breadcrumbs, huge uppercase title, lede, meta row (slot). */
+interface Props {
+  title: string;
+  lede?: string;
+  crumbs?: { label: string; href?: string }[];
+}
+const { title, lede, crumbs = [] } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...crumbs, { label: title }];
+const crumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}),
+  })),
+};
+---
+<section class="page-header inner" aria-labelledby="page-title">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      {trail.map((c) => (
+        <li aria-current={c.href ? undefined : 'page'}>{c.href ? <a href={c.href}>{c.label}</a> : c.label}</li>
+      ))}
+    </ol>
+  </nav>
+  <h1 class="heading-1" id="page-title" data-reveal>{title}</h1>
+  {lede && <p class="text-lg" data-reveal>{lede}</p>}
+  <slot />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
+</section>

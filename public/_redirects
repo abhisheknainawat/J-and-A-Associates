@@ -1,0 +1,42 @@
+# Old WordPress URLs → new pages (301). Format works on Netlify and Cloudflare Pages.
+# Template leftovers (shop, cart, case results, demo homepages, testimonials) are
+# deliberately NOT redirected: they fall through to the 404 page so search
+# engines drop them.
+
+/about-us                              /about                                  301
+/about-us/                             /about                                  301
+/our-expertise                         /practice-areas                         301
+/our-expertise/                        /practice-areas                         301
+/practice-areas-style2/                /practice-areas                         301
+/litigation/                           /practice-areas                         301
+/non-litigation/                       /practice-areas/documentation-advisory  301
+/criminal-law/                         /practice-areas/criminal                301
+/our-expertise/family-law/             /practice-areas/family-matrimonial      301
+/our-expertise/real-estate-law/        /practice-areas/civil-property          301
+/property-registration-services/       /practice-areas/civil-property          301
+/our-expertise/business-law/           /practice-areas/corporate-commercial    301
+/startup/                              /practice-areas/corporate-commercial    301
+/our-expertise/traffic-law/            /practice-areas                         301
+/our-expertise/bankruptcy-law/         /practice-areas                         301
+/our-expertise/personal-injury/        /practice-areas                         301
+/our-expertise/education-law/          /practice-areas                         301
+/our-expertise/corporate-security-2/   /practice-areas                         301
+/team/                                 /people                                 301
+/team-two/                             /people                                 301
+/team-three/                           /people                                 301
+/team-four/                            /people                                 301
+/attorney/jayesh/                      /people/jayesh-dohriya                  301
+/attorney/istiac-hasan/                /people/akhil-singh-thakur              301
+/attorney/riaz-hasan/                  /people/abhishek-parashar               301
+/faq/                                  /faq                                    301
+/internships/                          /careers                                301
+/internship/                           /careers                                301
+/contact/                              /contact                                301
+/contact-2/                            /contact                                301
+/free-consultation/                    /contact                                301
+/disclaimer/                           /disclaimer                             301
+/privacy-policy/                       /privacy                                301
+/privacy-policy                        /privacy                                301
+/terms-and-conditions/                 /terms                                  301
+/terms-and-conditions                  /terms                                  301
+/author/*                              /                                       301

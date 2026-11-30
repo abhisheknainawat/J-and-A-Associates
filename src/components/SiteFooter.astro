@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '@/config/site';
+import Monogram from './Monogram.astro';
+
+const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer inner">
+  <div class="site-footer__cols">
+    <div class="site-footer__about">
+      <a class="brand" href="/" aria-label={`${site.name} — home`}>
+        <Monogram />
+        <span class="brand__name" aria-hidden="true">{site.name}<small>{site.descriptor}</small></span>
+      </a>
+      <p>{site.address.line1}, {site.address.locality}, {site.address.city} {site.address.pin}.</p>
+    </div>
+    <div>
+      <h2>Firm</h2>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/people">People</a></li>
+        <li><a href="/careers">Careers</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Practice</h2>
+      <ul>
+        {practice.map((p) => <li><a href={`/practice-areas/${p.id}`}>{p.data.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/privacy">Privacy Notice</a></li>
+        <li><a href="/terms">Terms of Use</a></li>
+      </ul>
+      <h2 style="margin-top: var(--space-4)">Elsewhere</h2>
+      <ul>
+        {site.social.map((s) => <li><a href={s.href} rel="noopener noreferrer">{s.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="site-footer__big" aria-hidden="true">{site.name}</p>
+  <div class="site-footer__bottom">
+    <p>As per the rules of the Bar Council of India, advocates may not solicit work or advertise. This website provides information about the firm only and does not constitute legal advice.</p>
+    <p>© {year} {site.name}</p>
+  </div>
+</footer>

@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import PracticeCard from '@/components/PracticeCard.astro';
+import PersonCard from '@/components/PersonCard.astro';
+import FaqList from '@/components/FaqList.astro';
+import OfficeCard from '@/components/OfficeCard.astro';
+import Tbc from '@/components/Tbc.astro';
+import { site } from '@/config/site';
+
+const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const faqs = (await getCollection('faqs', (f) => f.data.home)).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Home">
+  <!-- Hero -->
+  <section class="hero inner" aria-labelledby="hero-title">
+    <p class="text-default hero__label" data-reveal>Law firm · {site.address.city}, {site.address.state}</p>
+    <h1 class="heading-1 hero__title" id="hero-title" data-reveal>{site.name}</h1>
+    <div class="hero__byline" data-reveal>
+      <p class="text-lg muted" style="max-width: 46ch; margin-inline: auto">
+        Advocates in {site.address.locality}, {site.address.city}, practising in litigation and in legal documentation and advisory work.
+      </p>
+    </div>
+    <dl class="meta-row meta-row--center" style="margin-top: var(--space-4)" data-reveal>
+      <div><dt>Practice</dt><dd>Litigation · Advisory</dd></div>
+      <div><dt>Office</dt><dd>Gravity Mall, {site.address.locality}</dd></div>
+      <div><dt>Telephone</dt><dd><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></dd></div>
+    </dl>
+    <div class="hero__media" data-reveal>
+      <div class="panel panel--hero">
+        <ul class="panel__list" aria-label="Practice areas">
+          {practice.map((p) => <li>{p.data.title.replace(/ Matters$/, '')}</li>)}
+        </ul>
+        <div class="panel__foot">
+          <span>{site.address.line1}, {site.address.locality}, {site.address.city} {site.address.pin}</span>
+          <span>Areas of practice · {String(practice.length).padStart(2, '0')}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The firm -->
+  <section class="section inner" aria-labelledby="firm-title">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4"><h2 class="text-default" id="firm-title" data-reveal>The firm</h2></div>
+      <div style="grid-column: 5 / -1" class="stack" data-reveal>
+        <p class="heading-5">Court work and advisory work, handled by one team.</p>
+        <p class="text-lg muted">
+          The firm represents clients before courts and tribunals, and handles legal work outside them: drafting agreements,
+          issuing legal notices, registrations and compliance. Its clients include individuals and businesses, from small
+          enterprises to larger companies.
+        </p>
+        <dl class="meta-row">
+          <div><dt>Established</dt><dd>{site.established ?? <Tbc what="year established" />}</dd></div>
+          <div><dt>Courts</dt><dd>{site.courts?.join(', ') ?? <Tbc what="courts of regular practice" />}</dd></div>
+        </dl>
+        <p><a class="btn btn--outline" href="/about">About the firm</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice areas -->
+  <section class="section inner" aria-labelledby="practice-title" style="padding-top: 0">
+    <SectionTitle label="Practice areas" title="Practice" id="practice-title" action={{ href: '/practice-areas', label: 'All practice areas' }} />
+    <ul class="card-grid" role="list" data-reveal-group>
+      {practice.map((p) => <li data-reveal><PracticeCard entry={p} /></li>)}
+      <li data-reveal>
+        <a class="card" href="/practice-areas">
+          <div class="card__media card__media--dark">
+            <div class="card__top"><span class="card__num" aria-hidden="true">{String(practice.length).padStart(2, '0')}</span><span class="tag">Index</span></div>
+            <div>
+              <p class="card__big">All practice areas</p>
+              <p class="card__scope">Litigation and advisory work, with the matters handled under each.</p>
+            </div>
+            <span class="card__rollover" aria-hidden="true"><span class="btn btn--white">View</span></span>
+          </div>
+          <div class="card__info"><h3 class="card__title">Practice areas</h3><span class="card__by">Overview</span></div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- People -->
+  <section class="section inner" aria-labelledby="people-title" style="padding-top: 0">
+    <SectionTitle label="The advocates" title="People" id="people-title" action={{ href: '/people', label: 'All people' }} />
+    <ul class="card-grid card-grid--3" role="list" data-reveal-group>
+      {people.map((p) => <li data-reveal><PersonCard person={p} /></li>)}
+    </ul>
+  </section>
+
+  <!-- Questions -->
+  <section class="section inner" aria-labelledby="questions-title" style="padding-top: 0">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4" class="stack" data-reveal>
+        <span class="text-default">Questions</span>
+        <h2 class="heading-5" id="questions-title">Frequently asked<br />questions.</h2>
+        <p><a class="btn btn--outline" href="/faq">All questions</a></p>
+      </div>
+      <div style="grid-column: 5 / -1" data-reveal><FaqList items={faqs} /></div>
+    </div>
+  </section>
+
+  <!-- Office -->
+  <section class="inner" aria-label="Office">
+    <OfficeCard />
+  </section>
+</BaseLayout>

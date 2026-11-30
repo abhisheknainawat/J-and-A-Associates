@@ -1,0 +1,20 @@
+---
+/**
+ * Marks content the partners have not supplied yet.
+ * Review builds show a dashed badge; the production build fails, so nothing
+ * unconfirmed can be published by accident.
+ */
+import { isReview } from '@/config/site';
+
+interface Props {
+  label?: string;
+  /** What is missing — appears in the production build error */
+  what?: string;
+}
+const { label = 'To confirm', what = label } = Astro.props;
+
+if (!isReview) {
+  throw new Error(`Production build blocked: unconfirmed content on ${Astro.url.pathname} — ${what}`);
+}
+---
+<span class="tbc" title={what}>{label}</span>

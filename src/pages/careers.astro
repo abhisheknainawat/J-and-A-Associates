@@ -1,0 +1,58 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Tbc from '@/components/Tbc.astro';
+import { site } from '@/config/site';
+
+const fields = ['Litigation', 'Non-litigation'];
+const endpoint = site.internshipFormEndpoint;
+---
+<BaseLayout title="Careers and internships" description={`Internships at ${site.name}, ${site.address.city}.`}>
+  <PageHeader title="Internships" lede="The firm takes law students as interns in its litigation and non-litigation work." />
+
+  <section class="section inner">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4"><h2 class="heading-5">About the internship.</h2></div>
+      <div style="grid-column: 5 / -1" class="stack">
+        <dl class="particulars">
+          <dt>Fields</dt><dd>{fields.join(', ')}</dd>
+          <dt>Duration</dt><dd><Tbc what="internship duration" /></dd>
+          <dt>Eligibility</dt><dd><Tbc what="internship eligibility" /></dd>
+          <dt>Office</dt><dd>{site.address.line1}, {site.address.locality}, {site.address.city}</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section inner" style="padding-top: 0" aria-labelledby="apply-title">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4"><h2 class="heading-5" id="apply-title">How to apply.</h2></div>
+      <div style="grid-column: 5 / -1">
+        {endpoint ? (
+          <form class="form" method="post" action={endpoint} enctype="multipart/form-data">
+            <div class="form__grid">
+              <label class="field"><span>Full name</span><input name="name" autocomplete="name" required /></label>
+              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+              <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+              <label class="field"><span>College and city</span><input name="college" required /></label>
+              <label class="field"><span>Year of study</span><input name="year" required /></label>
+              <label class="field"><span>Field</span>
+                <select name="field" required>{fields.map((f) => <option>{f}</option>)}</select>
+              </label>
+              <label class="field field--wide"><span>Message</span><textarea name="message" rows="5"></textarea></label>
+              <label class="field field--wide"><span>Résumé (PDF, up to 2 MB)</span><input name="resume" type="file" accept="application/pdf" required /></label>
+              <label class="visually-hidden" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <label class="consent"><input type="checkbox" name="consent" required /> <span>I agree to my information being used to assess this application, as described in the <a href="/privacy">Privacy Notice</a>.</span></label>
+            <button class="btn btn--dark" type="submit">Send application</button>
+          </form>
+        ) : (
+          <div class="stack prose">
+            <p>Email a short note and your résumé (PDF) to <a href={`mailto:${site.email}?subject=Internship%20application`}>{site.email}</a> with the subject “Internship application”. Please include your college, year of study and the field you are interested in.</p>
+            <p class="note">Your application is used only to assess it. See the <a href="/privacy">Privacy Notice</a>.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

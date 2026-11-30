@@ -1,0 +1,18 @@
+---
+/** Small label over a huge uppercase heading, with an optional button (Awwwards pattern). */
+interface Props {
+  label: string;
+  title: string;
+  id: string;
+  action?: { href: string; label: string };
+  as?: 'h1' | 'h2';
+}
+const { label, title, id, action, as: Tag = 'h2' } = Astro.props;
+---
+<div class="section-title">
+  <div data-reveal>
+    <span class="text-default section-title__label">{label}</span>
+    <Tag class="heading-2" id={id}>{title}</Tag>
+  </div>
+  {action && <a class="btn btn--outline" href={action.href} data-reveal>{action.label}</a>}
+</div>

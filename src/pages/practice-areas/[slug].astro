@@ -1,0 +1,87 @@
+---
+import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import PracticeCard from '@/components/PracticeCard.astro';
+import PersonCard from '@/components/PersonCard.astro';
+import FaqList from '@/components/FaqList.astro';
+import LocalNav from '@/components/LocalNav.astro';
+import Tbc from '@/components/Tbc.astro';
+import { site } from '@/config/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+
+interface Props { entry: CollectionEntry<'practice'>; all: CollectionEntry<'practice'>[] }
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const advocates = d.advocates ? await getEntries(d.advocates) : null;
+const faqs = (await getCollection('faqs', (f) => f.data.practice.some((r) => r.id === entry.id)))
+  .concat(await getCollection('faqs', (f) => f.id === 'lawyer-client-relationship'))
+  .sort((a, b) => a.data.order - b.data.order);
+const others = all.filter((p) => p.id !== entry.id).slice(0, 2);
+const n = String(d.order).padStart(2, '0');
+---
+<BaseLayout title={d.title} description={`${d.title} at ${site.name}, ${site.address.city}: ${d.summary}`}>
+  <PageHeader title={d.title} lede={d.lede} crumbs={[{ label: 'Practice areas', href: '/practice-areas' }]}>
+    <dl class="meta-row meta-row--center" data-reveal>
+      <div><dt>Practice</dt><dd>{d.families.join(' · ')}</dd></div>
+      <div><dt>Area</dt><dd>{n} of {String(all.length).padStart(2, '0')}</dd></div>
+      <div><dt>Courts</dt><dd>{site.courts?.join(', ') ?? <Tbc what="courts of regular practice" />}</dd></div>
+    </dl>
+  </PageHeader>
+
+  <section class="section inner" style="padding-bottom: 0">
+    <div class="grid-12">
+      <LocalNav items={[
+        { href: '#matters', label: 'Matters handled' },
+        { href: '#procedure', label: 'How it proceeds' },
+        { href: '#advocates', label: 'Advocates' },
+        { href: '#related', label: 'Related questions' },
+      ]} />
+
+      <div style="grid-column: 5 / -1">
+        <section id="matters" aria-labelledby="matters-title">
+          <h2 class="heading-5" id="matters-title">Matters handled.</h2>
+          <ul class="card-grid" role="list" style="margin-top: var(--space-4); --grid-gap-y: var(--space-3)">
+            {d.matters.map((m) => (
+              <li class="info-card" style="background: var(--c-grey-1); padding: 20px">
+                <p class="heading-card">{m.title}</p>
+                <p class="muted">{m.note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="procedure" class="prose" style="margin-top: var(--space-7)" aria-labelledby="procedure-title">
+          <h2 id="procedure-title" style="margin-top: 0">{d.procedureTitle}.</h2>
+          <Content />
+          {!d.procedureReviewed && <p class="note">Procedure text awaiting review by a partner <Tbc what={`procedure text on ${d.title}`} /></p>}
+        </section>
+
+        <section id="advocates" style="margin-top: var(--space-7)" aria-labelledby="advocates-title">
+          <h2 class="heading-5" id="advocates-title">Advocates in this area.</h2>
+          {advocates
+            ? <ul class="card-grid card-grid--3" role="list" style="margin-top: var(--space-4)">{advocates.map((p) => <li><PersonCard person={p} showNote={false} /></li>)}</ul>
+            : <p style="margin-top: var(--space-3)"><Tbc what={`advocates handling ${d.title}`} /></p>}
+        </section>
+
+        <section id="related" style="margin-top: var(--space-7)" aria-labelledby="related-title">
+          <h2 class="heading-5" id="related-title" style="margin-bottom: var(--space-3)">Related questions.</h2>
+          <FaqList items={faqs} />
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section inner" aria-labelledby="other-title">
+    <SectionTitle label="Continue" title="Other areas" id="other-title" action={{ href: '/practice-areas', label: 'All practice areas' }} />
+    <ul class="card-grid" role="list">
+      {others.map((p) => <li><PracticeCard entry={p} /></li>)}
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+/** The Rule 36 Schedule particulars for one advocate. */
+import { getEntries, type CollectionEntry } from 'astro:content';
+import Tbc from './Tbc.astro';
+
+interface Props { person: CollectionEntry<'people'> }
+const d = Astro.props.person.data;
+const areas = d.practiceAreas ? await getEntries(d.practiceAreas) : null;
+const who = d.name;
+---
+<dl class="particulars">
+  <dt>Enrolled with</dt>
+  <dd>
+    {d.enrolment.stateBarCouncil && d.enrolment.year
+      ? `${d.enrolment.stateBarCouncil}, ${d.enrolment.year}`
+      : <Tbc label="State Bar Council & year" what={`enrolment of ${who}`} />}
+  </dd>
+  <dt>Current roll</dt>
+  <dd>{d.enrolment.currentRoll ?? <Tbc label="Bar Council" what={`current roll of ${who}`} />}</dd>
+  <dt>Bar Association</dt>
+  <dd>{d.barAssociation ?? <Tbc what={`Bar Association of ${who}`} />}</dd>
+  <dt>Qualifications</dt>
+  <dd>{d.qualifications?.join(', ') ?? <Tbc what={`qualifications of ${who}`} />}</dd>
+  <dt>Courts of practice</dt>
+  <dd>
+    {d.courts ? d.courts.join(', ') : null}
+    {(!d.courts || !d.courtsConfirmed) && <> <Tbc label={d.courts ? 'Bench to confirm' : 'To confirm'} what={`courts of ${who}`} /></>}
+  </dd>
+  <dt>Areas of practice</dt>
+  <dd>
+    {areas
+      ? areas.map((a, i) => <>{i > 0 && ', '}<a href={`/practice-areas/${a.id}`}>{a.data.title}</a></>)
+      : <>{d.practiceSummary} <Tbc label={d.practiceSummary ? 'Full list to confirm' : 'To confirm'} what={`practice areas of ${who}`} /></>}
+  </dd>
+  <dt>Email</dt>
+  <dd><a href={`mailto:${d.email}`}>{d.email}</a></dd>
+</dl>

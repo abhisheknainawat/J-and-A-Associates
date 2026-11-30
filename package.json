@@ -1,0 +1,27 @@
+{
+  "name": "jandaassociates-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Website of J and A Associates, Indore",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:review": "node scripts/build-review.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "design-system": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/inter-tight": "^5.3.0",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

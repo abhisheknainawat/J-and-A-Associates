@@ -1,0 +1,11 @@
+---
+interface Props { items: { href: string; label: string }[] }
+---
+<aside style="grid-column: 1 / span 3" aria-label="On this page">
+  <nav class="local-nav">
+    <p class="text-default muted" style="margin: 0 0 8px 14px">On this page</p>
+    <ol>
+      {Astro.props.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+    </ol>
+  </nav>
+</aside>

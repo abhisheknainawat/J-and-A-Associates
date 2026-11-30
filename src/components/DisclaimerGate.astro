@@ -1,0 +1,23 @@
+---
+import { site } from '@/config/site';
+---
+<dialog class="gate" id="disclaimer-gate" aria-labelledby="gate-title">
+  <div class="gate__inner">
+    <p class="text-sm" style="color: var(--c-grey-4)">Bar Council of India</p>
+    <h2 class="gate__title" id="gate-title">Disclaimer</h2>
+    <div class="gate__body">
+      <p>The Bar Council of India does not permit advocates to solicit work or advertise. By choosing “I agree”, you confirm that:</p>
+      <ul>
+        <li>you are seeking information about {site.name} of your own accord, and there has been no advertisement, solicitation, invitation or inducement of any kind from the firm or its members;</li>
+        <li>the information on this website is general in nature, is not legal advice, and should not be relied on as a substitute for advice on your particular circumstances;</li>
+        <li>using this website, or contacting the firm through it, does not create a lawyer–client relationship;</li>
+        <li>you will not send confidential information through this website or its contact channels;</li>
+        <li>you have read the <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Notice</a>.</li>
+      </ul>
+    </div>
+    <div class="gate__actions">
+      <button class="btn btn--outline" type="button" data-gate-decline>I do not agree</button>
+      <button class="btn btn--white" type="button" data-gate-accept autofocus>I agree</button>
+    </div>
+  </div>
+</dialog>

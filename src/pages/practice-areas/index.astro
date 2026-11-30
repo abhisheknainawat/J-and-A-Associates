@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import PracticeCard from '@/components/PracticeCard.astro';
+import { site } from '@/config/site';
+
+const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
+const litigation = practice.filter((p) => p.data.families.includes('Litigation'));
+const advisory = practice.filter((p) => p.data.families.includes('Advisory'));
+---
+<BaseLayout title="Practice areas" description={`Areas of practice of ${site.name}, ${site.address.city}: criminal, family and matrimonial, civil and property, corporate and commercial, and documentation and advisory work.`}>
+  <PageHeader title="Practice areas" lede="The firm's work falls into two families: litigation before courts and tribunals, and advisory work outside them.">
+    <dl class="meta-row meta-row--center" data-reveal>
+      <div><dt>Areas</dt><dd>{practice.length}</dd></div>
+      <div><dt>Litigation</dt><dd>{litigation.length}</dd></div>
+      <div><dt>Advisory</dt><dd>{advisory.length}</dd></div>
+    </dl>
+  </PageHeader>
+
+  <section class="section inner" aria-labelledby="lit-title">
+    <SectionTitle label="Before courts and tribunals" title="Litigation" id="lit-title" />
+    <ul class="card-grid" role="list" data-reveal-group>
+      {litigation.map((p) => <li data-reveal><PracticeCard entry={p} /></li>)}
+    </ul>
+  </section>
+
+  <section class="section inner" aria-labelledby="adv-title" style="padding-top: 0">
+    <SectionTitle label="Documentation, notices and compliance" title="Advisory" id="adv-title" />
+    <ul class="card-grid" role="list" data-reveal-group>
+      {advisory.map((p) => <li data-reveal><PracticeCard entry={p} /></li>)}
+    </ul>
+    <p class="note" style="margin-top: var(--space-5)">The descriptions on these pages are general information about the firm's work. They are not legal advice.</p>
+  </section>
+</BaseLayout>

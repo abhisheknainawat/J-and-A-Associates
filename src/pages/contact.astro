@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import OfficeCard from '@/components/OfficeCard.astro';
+import Tbc from '@/components/Tbc.astro';
+import { site } from '@/config/site';
+---
+<BaseLayout title="Contact" description={`Address, telephone, email and directions for ${site.name}, ${site.address.line1}, ${site.address.locality}, ${site.address.city}.`}>
+  <PageHeader title="Contact" lede={`The office is on the fifth floor of Gravity Mall, ${site.address.locality}, ${site.address.city}.`}>
+    <dl class="meta-row meta-row--center" data-reveal>
+      <div><dt>Telephone</dt><dd><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></dd></div>
+      <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+    </dl>
+  </PageHeader>
+
+  <section class="section inner" aria-label="Office details">
+    <OfficeCard headingLevel="h2" />
+  </section>
+
+  <section class="section inner" style="padding-top: 0" aria-labelledby="getting-title">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4"><h2 class="heading-5" id="getting-title">Getting there.</h2></div>
+      <div style="grid-column: 5 / -1" class="stack prose">
+        <p>{site.address.line1}, {site.address.line2}, {site.address.locality}, {site.address.city} {site.address.pin}.</p>
+        <p>Directions and landmarks <Tbc what="directions and landmarks" /></p>
+        <p><a class="btn btn--outline" href={site.mapsUrl} rel="noopener noreferrer" style="text-decoration: none">Open in Google Maps</a></p>
+        <p class="note">Contacting the firm does not create a lawyer–client relationship. Please do not send confidential details of a matter before meeting an advocate.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

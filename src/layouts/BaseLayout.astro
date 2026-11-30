@@ -1,0 +1,90 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import '@/styles/components.css';
+import fontLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import fontLatinExt from '@fontsource-variable/inter-tight/files/inter-tight-latin-ext-wght-normal.woff2?url';
+import { site, isReview } from '@/config/site';
+import TopBar from '@/components/TopBar.astro';
+import Dock from '@/components/Dock.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import DisclaimerGate from '@/components/DisclaimerGate.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Structured data objects, emitted as JSON-LD */
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description = site.description, jsonLd = [], noindex = false } = Astro.props;
+
+if (!site.nameConfirmed && !isReview) {
+  throw new Error('Production build blocked: the registered firm name is not confirmed (src/config/site.ts → nameConfirmed).');
+}
+
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const fullTitle = isHome ? `${site.name} — ${site.descriptor}` : `${title} — ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  '@id': `${site.url}/#firm`,
+  name: site.name,
+  url: site.url,
+  telephone: site.phone.e164,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.line1}, ${site.address.line2}, ${site.address.locality}`,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.pin,
+    addressCountry: site.address.country,
+  },
+};
+
+const fontFaces = `
+@font-face{font-family:'Inter Tight Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${fontLatinExt}) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${fontLatin}) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || isReview) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#f8f8f8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <style set:html={fontFaces}></style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify([orgLd, ...jsonLd])} />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <DisclaimerGate />
+    <TopBar />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <Dock />
+    <script>
+      import '@/scripts/site.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import { site } from '@/config/site';
+import Monogram from './Monogram.astro';
+---
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="/" aria-label={`${site.name} — home`}>
+      <Monogram />
+      <span class="brand__name" aria-hidden="true">{site.name}<small>{site.descriptor}</small></span>
+    </a>
+    <div class="topbar__meta">
+      <a class="btn btn--outline hide-sm" href={`tel:${site.phone.e164}`}>{site.phone.display}</a>
+      <a class="btn btn--outline hide-sm" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+</header>

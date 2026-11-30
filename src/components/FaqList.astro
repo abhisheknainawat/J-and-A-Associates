@@ -1,0 +1,21 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Tbc from './Tbc.astro';
+
+interface Props { items: CollectionEntry<'faqs'>[] }
+const rendered = await Promise.all(
+  Astro.props.items.map(async (item) => ({ item, Content: (await render(item)).Content })),
+);
+---
+<div class="faq">
+  {rendered.map(({ item, Content }) => (
+    <details>
+      <summary>{item.data.question}<span class="faq__icon" aria-hidden="true"></span></summary>
+      <div class="faq__body">
+        <div>
+          {item.data.pending ? <p><Tbc what={`answer to “${item.data.question}”`} /></p> : <Content />}
+        </div>
+      </div>
+    </details>
+  ))}
+</div>

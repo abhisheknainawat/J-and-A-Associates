@@ -1,0 +1,33 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Tbc from '@/components/Tbc.astro';
+import { isReview } from '@/config/site';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('legal');
+  return pages.map((page) => ({ params: { legal: page.id }, props: { page } }));
+}
+
+interface Props { page: CollectionEntry<'legal'> }
+const { page } = Astro.props;
+if (!isReview && page.body?.includes('[To confirm')) {
+  throw new Error(`Production build blocked: “${page.data.title}” still contains [To confirm …] placeholders.`);
+}
+const { Content } = await render(page);
+const updated = page.data.updated.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <PageHeader title={page.data.title}>
+    <dl class="meta-row meta-row--center" data-reveal>
+      <div><dt>Last updated</dt><dd>{updated}</dd></div>
+      {!page.data.approved && <div><dt>Status</dt><dd><Tbc label="Draft — partner sign-off" what={`approval of ${page.data.title}`} /></dd></div>}
+    </dl>
+  </PageHeader>
+  <section class="section inner">
+    <div class="grid-12">
+      <div class="prose legal" style="grid-column: 3 / span 8"><Content /></div>
+    </div>
+  </section>
+</BaseLayout>

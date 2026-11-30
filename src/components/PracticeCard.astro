@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'practice'>;
+  headingLevel?: 'h2' | 'h3';
+}
+const { entry, headingLevel: H = 'h3' } = Astro.props;
+const n = String(entry.data.order).padStart(2, '0');
+---
+<a class="card" href={`/practice-areas/${entry.id}`}>
+  <div class="card__media">
+    <div class="card__top">
+      <span class="card__num" aria-hidden="true">{n}</span>
+      <span class="cluster" style="--cluster: 6px">{entry.data.families.map((f) => <span class="tag">{f}</span>)}</span>
+    </div>
+    <p class="card__scope">{entry.data.summary}</p>
+    <span class="card__rollover" aria-hidden="true"><span class="btn btn--white">View</span></span>
+  </div>
+  <div class="card__info"><H class="card__title">{entry.data.title}</H><span class="card__by">Area {n}</span></div>
+</a>

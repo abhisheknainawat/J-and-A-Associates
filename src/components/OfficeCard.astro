@@ -1,0 +1,38 @@
+---
+import { site } from '@/config/site';
+import Tbc from './Tbc.astro';
+
+interface Props { headingId?: string; headingLevel?: 'h2' | 'h3' }
+const { headingId = 'office-title', headingLevel: H = 'h2' } = Astro.props;
+const days = ['Monday – Friday', 'Saturday', 'Sunday & court holidays'];
+---
+<div class="info-card dark" data-reveal>
+  <div class="grid-12">
+    <div style="grid-column: 1 / span 5" class="stack">
+      <span class="text-default muted">Office</span>
+      <H class="heading-5" id={headingId}>Visiting the office.</H>
+      <p class="muted" style="line-height: 1.7">
+        Fifth floor, Gravity Mall, {site.address.locality}.
+        {site.appointments ?? <>Appointment arrangements <Tbc what="appointment arrangements" /></>}
+      </p>
+      <table class="hours">
+        <caption class="visually-hidden">Office hours</caption>
+        <tbody>
+          {site.hours
+            ? site.hours.map((h) => <tr><th scope="row">{h.days}</th><td>{h.time}</td></tr>)
+            : days.map((d) => <tr><th scope="row">{d}</th><td><Tbc what="office hours" /></td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <dl class="contact-list" style="grid-column: 7 / -1">
+      <div class="span-2">
+        <dt>Address</dt>
+        <dd>{site.address.line1}<br />{site.address.line2}<br />{site.address.locality}, {site.address.city}, {site.address.state} {site.address.pin}</dd>
+      </div>
+      <div><dt>Telephone</dt><dd><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></dd></div>
+      <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${site.whatsapp}`} rel="noopener noreferrer">{site.phone.display}</a></dd></div>
+      <div><dt>Directions</dt><dd><a href={site.mapsUrl} rel="noopener noreferrer">Open in Google Maps</a></dd></div>
+    </dl>
+  </div>
+</div>

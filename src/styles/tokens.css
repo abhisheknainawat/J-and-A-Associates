@@ -1,0 +1,105 @@
+/* ==========================================================================
+   J and A Associates — Design tokens  (v2 · Awwwards-style system)
+   Single source of truth. Values measured from awwwards.com (30 Nov 2026):
+   Inter Tight (self-hosted, SIL OFL), greyscale palette, 8/12/14px radii,
+   42px controls, floating bottom dock. Accent = the firm's brass.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: greyscale ------------------------------------------------- */
+  --c-ink: #222222;          /* text, dark tiles          (15.0:1 on bg)   */
+  --c-ink-2: #3e3e3e;        /* dock link group, raised dark surfaces     */
+  --c-ink-3: #4e4e4e;        /* secondary text            (7.8:1 on bg)    */
+  --c-grey-4: #a7a7a7;       /* text on ink only (6.6:1); borders; never on light bg */
+  --c-grey-3: #dedede;       /* text on dark tiles        (8.0:1 on ink-2) */
+  --c-grey-2: #e9e9e9;       /* hairlines                                 */
+  --c-grey-1: #ededed;       /* panels, placeholders, light dock tile     */
+  --c-bg: #f8f8f8;           /* page background                           */
+  --c-white: #ffffff;        /* cards, inputs                             */
+
+  /* ---- Colour: accent (the firm's brass; replaces Awwwards orange) ------- */
+  --c-accent: #7a5c2e;       /* 5.8:1 on bg — small labels, active marks  */
+  --c-accent-light: #c9a56b; /* 6.9:1 on ink — accent on dark tiles       */
+
+  /* ---- Colour: roles ----------------------------------------------------- */
+  --c-text: var(--c-ink);
+  --c-text-muted: var(--c-ink-3);
+  --c-surface: var(--c-white);
+  --c-panel: var(--c-grey-1);
+  --c-line: rgb(0 0 0 / 0.1);
+  --c-line-strong: rgb(34 34 34 / 0.3);
+  --c-focus: var(--c-accent);
+  --c-pending: #8a5f1c;      /* "to be confirmed" markers, review builds only */
+
+  /* ---- Typography -------------------------------------------------------- */
+  --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Awwwards scales headings with the viewport; capped for large screens   */
+  --fs-hero: clamp(2.75rem, 8.72vw, 8.5rem);   /* heading-1 · 92.7px @ 1062 */
+  --fs-h2: clamp(2.25rem, 6vw, 5.5rem);         /* section titles           */
+  --fs-h5: clamp(1.625rem, 3.34vw, 2.75rem);    /* heading-5 · 35.5px @ 1062 */
+  --fs-card: clamp(1.125rem, 1.84vw, 1.5rem);   /* card titles · 19.6px     */
+  --fs-lg: clamp(1rem, 1.3vw, 1.25rem);          /* intro text               */
+  --fs-prose: 1rem;                              /* long-form legal text     */
+  --fs-base: 0.875rem;                           /* 14px UI / body           */
+  --fs-sm: 0.8125rem;                            /* 13px dock, meta          */
+  --fs-xs: 0.75rem;                              /* 12px badges              */
+
+  --lh-display: 1;
+  --lh-heading: 1.2;
+  --lh-base: 2;            /* 14px / 28px */
+  --lh-prose: 1.75;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 600;
+
+  --measure: 68ch;
+
+  /* ---- Space ------------------------------------------------------------- */
+  --space-1: 0.375rem; /*   6 — dock inner padding */
+  --space-2: 0.75rem;  /*  12 */
+  --space-3: 1.25rem;  /*  20 — grid column gap */
+  --space-4: 1.875rem; /*  30 — grid row gap */
+  --space-5: 2.5rem;   /*  40 — page margin */
+  --space-6: 3.75rem;  /*  60 */
+  --space-7: 5rem;     /*  80 */
+  --space-8: 7.5rem;   /* 120 */
+
+  --gutter: clamp(1.25rem, 3.8vw, 2.5rem);       /* 20 → 40px */
+  --section-y: clamp(4rem, 2.5rem + 6vw, 8.75rem);
+  --container: 90rem;                             /* 1440 */
+  --grid-gap-x: var(--space-3);
+  --grid-gap-y: var(--space-4);
+
+  /* ---- Radius ------------------------------------------------------------ */
+  --r-sm: 8px;    /* buttons, images, dock tiles */
+  --r-md: 12px;   /* dock wrapper */
+  --r-lg: 14px;   /* cards */
+  --r-pill: 999px;
+
+  /* ---- Controls ---------------------------------------------------------- */
+  --control-h: 42px;
+  --dock-h: 60px;
+
+  /* ---- Shadow ------------------------------------------------------------ */
+  --shadow-card: 0 1px 0 rgb(0 0 0 / 0.04);
+  --shadow-dock: 0 18px 40px -16px rgb(0 0 0 / 0.45);
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 700ms;
+
+  /* ---- Layers ------------------------------------------------------------ */
+  --z-dock: 50;
+  --z-modal: 100;
+
+  /* Breakpoints (reference): sm 40rem · md 56.25rem · lg 75rem */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }
+}

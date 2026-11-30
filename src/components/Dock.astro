@@ -1,0 +1,27 @@
+---
+/** Floating bottom navigation (pattern measured from awwwards.com's menu-float). */
+import { nav } from '@/config/site';
+import Monogram from './Monogram.astro';
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+<nav class="dock" aria-label="Primary">
+  <div class="dock__wrap">
+    <div class="dock__panel" id="dock-panel">
+      {nav.map((item, i) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          {item.label} <small>{String(i + 1).padStart(2, '0')}</small>
+        </a>
+      ))}
+    </div>
+    <a class="dock__logo" href="/" aria-label="Home"><Monogram size="lg" /></a>
+    <div class="dock__group">
+      {nav.map((item) => (
+        <a class="dock__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <button class="dock__menu" type="button" aria-expanded="false" aria-controls="dock-panel"><i aria-hidden="true"></i>Menu</button>
+    </div>
+    <a class="dock__end" href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a>
+  </div>
+</nav>

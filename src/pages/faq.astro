@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import FaqList from '@/components/FaqList.astro';
+import { site } from '@/config/site';
+
+const groups = ['Using this website', 'Meeting an advocate', 'Fees', 'Existing matters', 'Resolving disputes'] as const;
+const faqs = (await getCollection('faqs')).filter((f) => f.data.practice.length === 0 || f.data.group === 'Resolving disputes');
+const byGroup = groups
+  .map((g) => ({ g, items: faqs.filter((f) => f.data.group === g).sort((a, b) => a.data.order - b.data.order) }))
+  .filter((x) => x.items.length);
+---
+<BaseLayout title="Frequently asked questions" description={`Practical questions about contacting and meeting the advocates of ${site.name}, ${site.address.city}.`}>
+  <PageHeader title="Questions" lede="Practical information about contacting the firm and meeting an advocate. These answers are general and are not legal advice." />
+  <section class="section inner">
+    {byGroup.map(({ g, items }, i) => (
+      <div class="grid-12" style={i > 0 ? 'margin-top: var(--space-7)' : undefined}>
+        <div style="grid-column: 1 / span 4"><h2 class="heading-5">{g}.</h2></div>
+        <div style="grid-column: 5 / -1"><FaqList items={items} /></div>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

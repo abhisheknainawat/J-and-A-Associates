@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System v2 — J and A Associates (review build)</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=2">
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <style>
+    body { padding-bottom: var(--space-7); }
+    .sg-nav { position: sticky; top: 0; z-index: 10; background: rgb(248 248 248 / 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c-line); }
+    .sg-nav .inner { display: flex; gap: 6px; align-items: center; min-height: 58px; overflow-x: auto; white-space: nowrap; }
+    .sg-nav a { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: var(--r-sm); text-decoration: none; font-weight: var(--fw-regular); color: var(--c-text-muted); }
+    .sg-nav a:hover { background: var(--c-grey-1); color: var(--c-text); }
+    .sg-section { padding-block: var(--space-7); border-bottom: 1px solid var(--c-line); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-3); }
+    .swatch__chip { height: 7rem; border-radius: var(--r-lg); border: 1px solid var(--c-line); }
+    .swatch strong { display: block; margin-top: 10px; font-weight: var(--fw-bold); }
+    .swatch dl { font-size: var(--fs-sm); line-height: 1.7; display: grid; grid-template-columns: auto 1fr; gap: 0 10px; }
+    .swatch dt { color: var(--c-text-muted); }
+    .type-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; padding-block: var(--space-3); border-top: 1px solid var(--c-line); }
+    .type-row code, .token-table code { font-size: var(--fs-sm); color: var(--c-text-muted); font-family: ui-monospace, monospace; }
+    @media (max-width: 40rem) { .type-row { grid-template-columns: 1fr; gap: 6px; } }
+    .demo { border-radius: var(--r-lg); padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--c-white); }
+    .demo + .demo { margin-top: var(--space-3); }
+    .demo-cap { font-size: var(--fs-sm); color: var(--c-text-muted); margin-bottom: var(--space-3); display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; font-weight: var(--fw-regular); }
+    .token-table { width: 100%; border-collapse: collapse; }
+    .token-table th, .token-table td { text-align: left; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+    .token-table th { font-weight: var(--fw-regular); color: var(--c-text-muted); }
+    .shape-row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: end; }
+    .shape-row div { width: 7rem; height: 7rem; background: var(--c-grey-1); display: grid; place-items: center; font-size: var(--fs-sm); font-weight: var(--fw-regular); }
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-3); }
+    .rules > div { border-radius: var(--r-lg); padding: var(--space-4); background: var(--c-white); }
+    .rules ul { padding-left: 1.1em; margin-top: 10px; }
+    .rules li { line-height: 1.8; }
+    .dock-demo { position: relative; height: 120px; border-radius: var(--r-lg); background: var(--c-grey-1); overflow: hidden; }
+    .dock-demo .dock { position: absolute; bottom: 24px; }
+  </style>
+  <script src="js/site.js?v=2" defer></script>
+</head>
+<body>
+  <header class="inner" style="padding-block: var(--space-7) var(--space-6); text-align: center">
+    <p class="text-default">Phase 2 · Design system v2 · Awwwards-style · 30 Nov 2026</p>
+    <h1 class="heading-1" style="margin-top: var(--space-3)">Design system</h1>
+    <p class="text-lg muted" style="margin: var(--space-3) auto 0; max-width: 58ch">Typeface, palette, spacing, radii and components measured from awwwards.com and rebuilt for J and A Associates. The content stays the firm's own and within Bar Council of India rules.</p>
+    <div class="cluster" style="margin-top: var(--space-4); justify-content: center">
+      <a class="btn btn--dark" href="home.html">Homepage</a>
+      <a class="btn btn--outline" href="practice.html">Practice area</a>
+      <a class="btn btn--outline" href="person.html">Profile</a>
+    </div>
+  </header>
+
+  <nav class="sg-nav" aria-label="Style guide sections">
+    <div class="inner">
+      <a href="#source">Source</a><a href="#colour">Colour</a><a href="#type">Typography</a><a href="#space">Space</a><a href="#shape">Radius</a><a href="#components">Components</a><a href="#content">Content rules</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="sg-section inner" id="source">
+      <span class="text-default section-title__label">00 · Source</span>
+      <h2 class="heading-2" style="margin-bottom: var(--space-5)">What was taken</h2>
+      <table class="token-table">
+        <thead><tr><th>Element</th><th>Awwwards (measured)</th><th>J and A Associates</th></tr></thead>
+        <tbody>
+          <tr><td>Typeface</td><td>Inter Tight 100–900</td><td>Inter Tight 300–600 (same family, SIL Open Font License)</td></tr>
+          <tr><td>Body</td><td>14px / 28px, weight 300, #222</td><td>Same. Long legal text uses 16px / 1.75, weight 400 for readability</td></tr>
+          <tr><td>Display heading</td><td>92.7px @ 1062px viewport, 600, uppercase, line-height 1</td><td>Same ratio: clamp(44px, 8.72vw, 136px)</td></tr>
+          <tr><td>Heading-5</td><td>35.5px, 600, line-height 1.2</td><td>Same ratio: clamp(26px, 3.34vw, 44px)</td></tr>
+          <tr><td>Card title</td><td>19.6px, 600</td><td>Same ratio: clamp(18px, 1.84vw, 24px)</td></tr>
+          <tr><td>Palette</td><td>#F8F8F8 · #222 · #EDEDED · #DEDEDE · #3E3E3E</td><td>Same greys</td></tr>
+          <tr><td>Accent</td><td>Brand orange #FA5D29</td><td>The firm's brass #7A5C2E instead; Awwwards' brand colour is not reused</td></tr>
+          <tr><td>Buttons</td><td>42px high, 0 20px padding, 8px radius, 14px / 500</td><td>Same</td></tr>
+          <tr><td>Cards</td><td>14px radius, 4:3 media, 2-column grid, 20px × 30px gap</td><td>Same; media panels are typographic until photography exists</td></tr>
+          <tr><td>Navigation</td><td>Floating bottom dock, 30px from bottom, 6px padded translucent bar, 60px tiles</td><td>Same pattern with the firm's sections</td></tr>
+          <tr><td>Text, images, logo</td><td>—</td><td>Not copied. All copy is the firm's own; imagery to be commissioned</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section inner" id="colour">
+      <span class="text-default section-title__label">01 · Colour</span>
+      <h2 class="heading-2" style="margin-bottom: var(--space-5)">Colour</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch__chip" style="background:#222"></div><strong>Ink</strong><dl><dt>Hex</dt><dd>#222222</dd><dt>Use</dt><dd>Text, dark tiles</dd><dt>On bg</dt><dd>15.0 : 1</dd></dl></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#3e3e3e"></div><strong>Ink 2</strong><dl><dt>Hex</dt><dd>#3E3E3E</dd><dt>Use</dt><dd>Dock group, raised dark</dd></dl></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#4e4e4e"></div><strong>Ink 3</strong><dl><dt>Hex</dt><dd>#4E4E4E</dd><dt>Use</dt><dd>Secondary text</dd><dt>On bg</dt><dd>7.8 : 1</dd></dl></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#a7a7a7"></div><strong>Grey 4</strong><dl><dt>Hex</dt><dd>#A7A7A7</dd><dt>Use</dt><dd>Text on ink only</dd><dt>On ink</dt><dd>6.6 : 1</dd></dl></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#dedede"></div><strong>Grey 3</strong><dl><dt>Hex</dt><dd>#DEDEDE</dd><dt>Use</dt><dd>Dock labels</dd><dt>On ink 2</dt><dd>8.0 : 1</dd></dl></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#ededed"></div><strong>Grey 1</strong><dl><dt>Hex</dt><dd>#EDEDED</dd><dt>Use</dt><dd>Panels, cards</dd></dl></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#f8f8f8"></div><strong>Background</strong><dl><dt>Hex</dt><dd>#F8F8F8</dd><dt>Use</dt><dd>Page</dd></dl></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#fff"></div><strong>White</strong><dl><dt>Hex</dt><dd>#FFFFFF</dd><dt>Use</dt><dd>Tags, light buttons</dd></dl></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#7a5c2e"></div><strong>Brass</strong><dl><dt>Hex</dt><dd>#7A5C2E</dd><dt>Use</dt><dd>Sole accent</dd><dt>On bg</dt><dd>5.8 : 1</dd></dl></div>
+      </div>
+    </section>
+
+    <section class="sg-section inner" id="type">
+      <span class="text-default section-title__label">02 · Typography</span>
+      <h2 class="heading-2" style="margin-bottom: var(--space-5)">Inter Tight</h2>
+      <div class="type-row"><code>heading-1<br>8.72vw · 600 · upper</code><p class="heading-1">Practice</p></div>
+      <div class="type-row"><code>heading-2<br>6vw · 600 · upper</code><p class="heading-2">People</p></div>
+      <div class="type-row"><code>heading-5<br>3.34vw · 600</code><p class="heading-5">Frequently asked questions.</p></div>
+      <div class="type-row"><code>card<br>1.84vw · 600</code><p class="heading-card">Criminal Matters</p></div>
+      <div class="type-row"><code>lg<br>1.3vw · 300</code><p class="text-lg muted">Advocates in Vijay Nagar, Indore, practising in litigation and in legal documentation and advisory work.</p></div>
+      <div class="type-row"><code>prose<br>16px / 1.75 · 400</code><p class="prose">Fees depend on the nature and complexity of the matter, and are discussed with you directly by the advocate handling it.</p></div>
+      <div class="type-row"><code>default<br>14px / 28px · 300–400</code><p>Law firm · Indore, Madhya Pradesh</p></div>
+      <div class="type-row"><code>sm<br>13px · 400</code><p class="text-sm">Dock labels, meta, captions</p></div>
+    </section>
+
+    <section class="sg-section inner" id="space">
+      <span class="text-default section-title__label">03 · Space</span>
+      <h2 class="heading-2" style="margin-bottom: var(--space-5)">Space</h2>
+      <table class="token-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><code>--space-1</code></td><td>6px</td><td>Dock padding and tile gap</td></tr>
+          <tr><td><code>--space-3</code></td><td>20px</td><td>Grid column gap</td></tr>
+          <tr><td><code>--space-4</code></td><td>30px</td><td>Grid row gap</td></tr>
+          <tr><td><code>--gutter</code></td><td>20 → 40px</td><td>Page side margin</td></tr>
+          <tr><td><code>--section-y</code></td><td>64 → 140px</td><td>Section spacing</td></tr>
+          <tr><td><code>--control-h</code></td><td>42px</td><td>Buttons, icon buttons</td></tr>
+          <tr><td><code>--dock-h</code></td><td>60px</td><td>Dock tiles</td></tr>
+          <tr><td>Breakpoints</td><td>640 · 768 · 900px</td><td>1 col · dock menu · 2→3 col</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section inner" id="shape">
+      <span class="text-default section-title__label">04 · Radius</span>
+      <h2 class="heading-2" style="margin-bottom: var(--space-5)">Radius</h2>
+      <div class="shape-row">
+        <div style="border-radius: 8px">8px · buttons</div>
+        <div style="border-radius: 12px">12px · dock</div>
+        <div style="border-radius: 14px">14px · cards</div>
+      </div>
+    </section>
+
+    <section class="sg-section inner" id="components">
+      <span class="text-default section-title__label">05 · Components</span>
+      <h2 class="heading-2" style="margin-bottom: var(--space-5)">Components</h2>
+
+      <div class="demo">
+        <p class="demo-cap"><span>Dock · &lt;Dock /&gt;</span><span>Under 768px the links fold into a Menu panel that opens upward</span></p>
+        <div class="dock-demo">
+          <nav class="dock" aria-label="Demo">
+            <div class="dock__wrap">
+              <a class="dock__logo" href="#"><span class="monogram monogram--lg" aria-hidden="true">J<span>&amp;</span>A</span></a>
+              <div class="dock__group">
+                <a class="dock__link" href="#" aria-current="page">About</a>
+                <a class="dock__link" href="#">Practice areas</a>
+                <a class="dock__link" href="#">People</a>
+                <a class="dock__link" href="#">FAQ</a>
+              </div>
+              <a class="dock__end" href="#">Contact</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <div class="demo">
+        <p class="demo-cap"><span>Buttons · &lt;Button variant="dark | outline | white" /&gt;</span><span>42px · 8px radius</span></p>
+        <div class="cluster">
+          <a class="btn btn--dark" href="#">Dark</a>
+          <a class="btn btn--outline" href="#">Outline</a>
+          <span style="background: var(--c-ink); padding: 10px; border-radius: 12px"><a class="btn btn--white" href="#">White</a></span>
+          <span class="tag">Tag</span>
+          <span class="tag tag--outline">Tag outline</span>
+          <span class="tbc">To confirm</span>
+        </div>
+      </div>
+
+      <div class="demo">
+        <p class="demo-cap"><span>Section title · &lt;SectionTitle label title action? /&gt;</span></p>
+        <div class="section-title" style="margin-bottom: 0">
+          <div><span class="text-default section-title__label">Practice areas</span><h3 class="heading-2">Practice</h3></div>
+          <a class="btn btn--outline" href="#">All practice areas</a>
+        </div>
+      </div>
+
+      <div class="demo">
+        <p class="demo-cap"><span>Practice card · &lt;PracticeCard /&gt;</span><span>Hover shows the rollover button, as on Awwwards</span></p>
+        <ul class="card-grid" role="list">
+          <li>
+            <a class="card" href="practice.html">
+              <div class="card__media">
+                <div class="card__top"><span class="card__num" aria-hidden="true">01</span><span class="tag">Litigation</span></div>
+                <p class="card__scope">Bail and anticipatory bail, quashing petitions, defence at trial, and appeals against conviction.</p>
+                <span class="card__rollover" aria-hidden="true"><span class="btn btn--white">View</span></span>
+              </div>
+              <div class="card__info"><h3 class="card__title">Criminal Matters</h3><span class="card__by">Area 01</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="#">
+              <div class="card__media card__media--dark">
+                <div class="card__top"><span class="card__num" aria-hidden="true">05</span><span class="tag">Index</span></div>
+                <div><p class="card__big">All practice areas</p></div>
+                <span class="card__rollover" aria-hidden="true"><span class="btn btn--white">View</span></span>
+              </div>
+              <div class="card__info"><h3 class="card__title">Dark variant</h3><span class="card__by">Overview</span></div>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <p class="demo-cap"><span>Person card · &lt;PersonCard /&gt;  ·  Particulars · &lt;Particulars /&gt;</span><span>Rule 36 fields only</span></p>
+        <div class="grid-12">
+          <div style="grid-column: span 4">
+            <a class="person-card" href="person.html">
+              <div class="portrait"><span class="portrait__initials" aria-hidden="true">AP</span></div>
+              <h3 class="person-card__name">Abhishek Parashar</h3>
+              <p class="person-card__role">Advocate, High Court of Madhya Pradesh</p>
+            </a>
+          </div>
+          <div style="grid-column: 6 / -1">
+            <dl class="particulars">
+              <dt>Enrolled with</dt><dd>State Bar Council, year</dd>
+              <dt>Current roll</dt><dd>Bar Council</dd>
+              <dt>Bar Association</dt><dd>Name</dd>
+              <dt>Qualifications</dt><dd>Degrees</dd>
+              <dt>Courts of practice</dt><dd>Courts</dd>
+              <dt>Areas of practice</dt><dd>Areas</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <p class="demo-cap"><span>FAQ · &lt;FaqList /&gt;</span><span>Native &lt;details&gt;; works without JavaScript</span></p>
+        <div class="faq">
+          <details>
+            <summary>What should I bring to a first meeting?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><div><p>Bring any documents connected to the matter, such as contracts, correspondence, notices, court papers or property records.</p></div></div>
+          </details>
+          <details>
+            <summary>How are fees decided?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><div><p>Fees depend on the nature and complexity of the matter, and are discussed with you directly by the advocate handling it.</p></div></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="demo">
+        <p class="demo-cap"><span>Info card · &lt;InfoCard /&gt;  ·  Meta row · &lt;MetaRow /&gt;</span></p>
+        <div class="info-card dark">
+          <dl class="meta-row" style="margin-bottom: var(--space-4)">
+            <div><dt>Practice</dt><dd>Litigation · Advisory</dd></div>
+            <div><dt>Office</dt><dd>Gravity Mall, Vijay Nagar</dd></div>
+          </dl>
+          <dl class="contact-list">
+            <div><dt>Telephone</dt><dd><a href="tel:+917489992968">+91 74899 92968</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:info@jandaassociates.in">info@jandaassociates.in</a></dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="demo">
+        <p class="demo-cap"><span>Also in the system (see templates)</span></p>
+        <p class="muted">Top bar · Hero with typographic panel · Page header · Breadcrumbs · On-this-page nav · Office hours · Footer · Disclaimer gate (dark popup, Esc cannot bypass) · Reveal wrapper.</p>
+      </div>
+    </section>
+
+    <section class="sg-section inner" id="content" style="border-bottom: 0">
+      <span class="text-default section-title__label">06 · Content rules</span>
+      <h2 class="heading-2" style="margin-bottom: var(--space-5)">Content rules</h2>
+      <div class="rules">
+        <div>
+          <p class="heading-card">Write like this</p>
+          <ul>
+            <li>“The firm appears in criminal, matrimonial, civil and property matters.”</li>
+            <li>“Advocate, High Court of Madhya Pradesh.”</li>
+            <li>“Fees depend on the nature and complexity of the matter.”</li>
+          </ul>
+        </div>
+        <div>
+          <p class="heading-card">Never like this</p>
+          <ul>
+            <li>“Best lawyers in Indore” · “Expertise you trust”</li>
+            <li>“Free consultation” · “Book now” · “Vote now”-style CTAs</li>
+            <li>Case counts, success rates, scores, awards, testimonials</li>
+            <li>“Attorney”, “expert”, “specialist”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

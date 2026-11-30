@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import PersonCard from '@/components/PersonCard.astro';
+import OfficeCard from '@/components/OfficeCard.astro';
+import Tbc from '@/components/Tbc.astro';
+import { site } from '@/config/site';
+
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="About the firm" description={`About ${site.name}, a law firm in ${site.address.locality}, ${site.address.city}: its work, courts of practice and advocates.`}>
+  <PageHeader title="About the firm" lede={`${site.name} is a law firm in ${site.address.locality}, ${site.address.city}. Its advocates handle litigation and advisory work.`}>
+    <dl class="meta-row meta-row--center" data-reveal>
+      <div><dt>Established</dt><dd>{site.established ?? <Tbc what="year established" />}</dd></div>
+      <div><dt>Office</dt><dd>{site.address.locality}, {site.address.city}</dd></div>
+      <div><dt>Practice areas</dt><dd>{practice.length}</dd></div>
+    </dl>
+  </PageHeader>
+
+  <section class="section inner" aria-labelledby="work-title">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4"><h2 class="text-default" id="work-title">The firm's work</h2></div>
+      <div style="grid-column: 5 / -1" class="prose">
+        <p>
+          The firm represents clients before courts and tribunals in criminal, matrimonial, civil, property and commercial
+          matters. Outside court, it drafts and reviews agreements, issues legal notices, and handles registrations and
+          compliance work.
+        </p>
+        <p>
+          Its clients include individuals and businesses, from small enterprises to larger companies. Where a dispute can be
+          settled without litigation, matters may be resolved through negotiation, mediation or arbitration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section inner" aria-labelledby="practice-list-title" style="padding-top: 0">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4"><h2 class="text-default" id="practice-list-title">Areas of practice</h2></div>
+      <ul class="card-grid" role="list" style="grid-column: 5 / -1; --grid-gap-y: var(--space-3)">
+        {practice.map((p) => (
+          <li>
+            <a class="info-card" href={`/practice-areas/${p.id}`} style="display:block; background: var(--c-grey-1); padding: 20px; text-decoration: none">
+              <span class="heading-card">{p.data.title}</span>
+              <span class="muted" style="display:block">{p.data.families.join(' · ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section inner" aria-labelledby="courts-title" style="padding-top: 0">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4"><h2 class="text-default" id="courts-title">Courts and forums</h2></div>
+      <div style="grid-column: 5 / -1" class="prose">
+        {site.courts
+          ? <ul>{site.courts.map((c) => <li>{c}</li>)}</ul>
+          : <p>Courts and tribunals where the advocates regularly appear <Tbc what="courts of regular practice" /></p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section inner" aria-labelledby="people-title" style="padding-top: 0">
+    <SectionTitle label="The advocates" title="People" id="people-title" action={{ href: '/people', label: 'All people' }} />
+    <ul class="card-grid card-grid--3" role="list">
+      {people.map((p) => <li><PersonCard person={p} /></li>)}
+    </ul>
+  </section>
+
+  <section class="inner" aria-label="Office"><OfficeCard /></section>
+</BaseLayout>
