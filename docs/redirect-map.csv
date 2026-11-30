@@ -1,0 +1,28 @@
+old_path,new_path,status,note
+/about-us/,/about/,301,
+/our-expertise/,/practice-areas/,301,
+/litigation/,/practice-areas/,301,or closest area page
+/non-litigation/,/practice-areas/,301,
+/financial-services/,/practice-areas/corporate-and-commercial/,301,
+/property-registration-services/,/practice-areas/documentation-and-registration/,301,
+/e-stamp/,/practice-areas/documentation-and-registration/,301,
+/startup/,/practice-areas/corporate-and-commercial/,301,
+/internships/,/careers/,301,
+/internship/,/careers/,301,
+/team/,/people/,301,
+/our-clients/,/,,410,removed: testimonials
+/contact-2/,/contact/,301,
+/gallery1/,/,,410,removed: empty
+/attorney/jayesh/,/people/jayesh-dohriya/,301,if profile retained
+/attorney/riaz-hasan/,/people/abhishek-parashar/,301,slug/name mismatch
+/attorney/istiac-hasan/,/people/,301,slug/name mismatch
+/disclaimer/,/legal/disclaimer/,301,
+/privacy-policy/,/legal/privacy/,301,
+/terms-and-conditions/,/legal/terms/,301,
+/shop/,/,,410,
+/cart/,/,,410,
+/checkout/,/,,410,
+/my-account/,/,,410,
+/sample-page/,/,,410,
+/home-two/,/,,410,
+/blog/,/,,410,
