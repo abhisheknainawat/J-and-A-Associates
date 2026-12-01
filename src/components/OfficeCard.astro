@@ -30,7 +30,7 @@ const days = ['Monday – Friday', 'Saturday', 'Sunday & court holidays'];
         <dd>{site.address.line1}<br />{site.address.line2}<br />{site.address.locality}, {site.address.city}, {site.address.state} {site.address.pin}</dd>
       </div>
       <div><dt>Telephone</dt><dd><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></dd></div>
-      <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`mailto:${site.emailAlt}`} class="contact-list__alt">{site.emailAlt}</a></dd></div>
       <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${site.whatsapp}`} rel="noopener noreferrer">{site.phone.display}</a></dd></div>
       <div><dt>Directions</dt><dd><a href={site.mapsUrl} rel="noopener noreferrer">Open in Google Maps</a></dd></div>
     </dl>

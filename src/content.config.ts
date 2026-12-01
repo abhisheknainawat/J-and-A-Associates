@@ -30,6 +30,8 @@ const people = defineCollection({
       practiceAreas: z.array(reference('practice')).nullable(),
       email: z.email(),
       portrait: image().nullable(),
+      /** true = photo taken from the old website, to be replaced by a commissioned portrait */
+      portraitInterim: z.boolean().default(false),
     }),
 });
 
@@ -42,6 +44,13 @@ const practice = defineCollection({
     summary: z.string(),
     lede: z.string(),
     matters: z.array(z.object({ title: z.string(), note: z.string() })),
+    /**
+     * Services listed on the old website that read as commercial work (e-stamp,
+     * GST, licences). Shown with a "To confirm" badge in review builds and block
+     * the production build until a partner keeps (move to `matters`) or drops them,
+     * given Rule 47 of the BCI Rules (advocates may not carry on business).
+     */
+    pendingMatters: z.array(z.object({ title: z.string(), note: z.string() })).default([]),
     procedureTitle: z.string(),
     procedureReviewed: z.boolean(),
     advocates: z.array(reference('people')).nullable(),

@@ -1,6 +1,12 @@
 ---
-/** Placeholder mark until the firm supplies its logo as a vector file. */
+/** The firm's emblem (book and pen nib) on a dark tile. Cropped from the logo on the current website. */
+import { Image } from 'astro:assets';
+import emblem from '@/assets/brand/emblem.png';
+
 interface Props { size?: 'md' | 'lg' }
 const { size = 'md' } = Astro.props;
+const px = size === 'lg' ? 40 : 28;
 ---
-<span class:list={['monogram', size === 'lg' && 'monogram--lg']} aria-hidden="true">J<span>&amp;</span>A</span>
+<span class:list={['monogram', size === 'lg' && 'monogram--lg']} aria-hidden="true">
+  <Image src={emblem} alt="" width={px} height={px} densities={[1, 2]} loading="eager" />
+</span>

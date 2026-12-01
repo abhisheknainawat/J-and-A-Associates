@@ -1,10 +1,26 @@
 ---
-/** Floating bottom navigation (pattern measured from awwwards.com's menu-float). */
-import { nav } from '@/config/site';
+/**
+ * Floating bottom navigation — pattern measured from awwwards.com's menu-float:
+ * a translucent bar holding a logo tile, a group of bordered link pills, a light
+ * end tile (Contact) and, here, a WhatsApp tile.
+ *
+ * On the homepage each link "glows" while its section is in view (see
+ * data-section + site.js). On inner pages the current page's link stays lit.
+ */
+import { nav, site } from '@/config/site';
 import Monogram from './Monogram.astro';
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+
+/** Homepage section each link lights up for. */
+const sectionFor: Record<string, string> = {
+  '/about': 'firm',
+  '/practice-areas': 'practice',
+  '/people': 'people',
+  '/faq': 'questions',
+  '/contact': 'office',
+};
 ---
 <nav class="dock" aria-label="Primary">
   <div class="dock__wrap">
@@ -18,10 +34,16 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
     <a class="dock__logo" href="/" aria-label="Home"><Monogram size="lg" /></a>
     <div class="dock__group">
       {nav.map((item) => (
-        <a class="dock__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+        <a class="dock__link" href={item.href} data-section={sectionFor[item.href]} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
       ))}
       <button class="dock__menu" type="button" aria-expanded="false" aria-controls="dock-panel"><i aria-hidden="true"></i>Menu</button>
     </div>
-    <a class="dock__end" href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a>
+    <a class="dock__end" href="/contact" data-section="office" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a>
+    <a class="dock__wa" href={`https://wa.me/${site.whatsapp}`} rel="noopener noreferrer" aria-label={`WhatsApp the office: ${site.phone.display}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/>
+        <path fill="currentColor" d="M16.4 13.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.3z"/>
+      </svg>
+    </a>
   </div>
 </nav>

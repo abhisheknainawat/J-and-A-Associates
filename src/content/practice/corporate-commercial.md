@@ -7,10 +7,15 @@ lede: The firm acts for businesses in commercial disputes and on the legal work 
 matters:
   - { title: Commercial disputes, note: Contractual and business disputes }
   - { title: Formation, note: Registration of companies, firms and LLPs }
+  - { title: Start-ups, note: Sole proprietorships, one person companies, private companies, Section 8 companies, and MOUs for new entrepreneurs }
   - { title: Joint ventures and M&A, note: Joint ventures, mergers, acquisitions and private equity }
   - { title: Compliance, note: Labour and corporate compliance }
   - { title: Data and cyber matters, note: Cyber crime and data protection issues faced by companies }
   - { title: Negotiation, note: Negotiation and settlement between companies }
+pendingMatters:
+  - { title: MSME / Udyam registration, note: Udyam registration for micro, small and medium enterprises }
+  - { title: GST registration, note: Registration under the GST law }
+  - { title: Business licences, note: Factory licence and Gumasta (shops and establishments) licence }
 procedureTitle: How commercial disputes are resolved
 procedureReviewed: false
 advocates: null

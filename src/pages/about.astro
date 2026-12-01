@@ -7,6 +7,8 @@ import PersonCard from '@/components/PersonCard.astro';
 import OfficeCard from '@/components/OfficeCard.astro';
 import Tbc from '@/components/Tbc.astro';
 import { site } from '@/config/site';
+import { Image } from 'astro:assets';
+import officeMeeting from '@/assets/current-site/office/office-meeting.jpg';
 
 const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
@@ -22,7 +24,22 @@ const practice = (await getCollection('practice')).sort((a, b) => a.data.order -
 
   <section class="section inner" aria-labelledby="work-title">
     <div class="grid-12">
-      <div style="grid-column: 1 / span 4"><h2 class="text-default" id="work-title">The firm's work</h2></div>
+      <div style="grid-column: 1 / span 4" class="stack">
+        <h2 class="text-default" id="work-title">The firm's work</h2>
+        <figure class="figure">
+          <div class="figure__frame" data-reveal="media">
+            <Image
+              src={officeMeeting}
+              alt="A meeting at the firm's office in Vijay Nagar"
+              widths={[400, 600, 800]}
+              sizes="(max-width: 900px) 100vw, 30vw"
+              style="object-position: 100% 50%"
+            />
+            <span class="portrait__note"><Tbc label="Interim photo" what="about-page photograph (taken from the old website)" /></span>
+          </div>
+          <figcaption class="text-sm muted">The office, Gravity Mall, {site.address.locality}.</figcaption>
+        </figure>
+      </div>
       <div style="grid-column: 5 / -1" class="prose">
         <p>
           The firm represents clients before courts and tribunals in criminal, matrimonial, civil, property and commercial

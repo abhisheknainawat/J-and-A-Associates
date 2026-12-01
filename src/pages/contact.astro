@@ -1,9 +1,17 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import OfficeCard from '@/components/OfficeCard.astro';
 import Tbc from '@/components/Tbc.astro';
 import { site } from '@/config/site';
+import { meetingRules, timeOptions, fmtMin } from '@/lib/meeting';
+
+const areas = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order).map((p) => p.data.title);
+const rules = meetingRules();
+const times = timeOptions();
+const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const dayLabel = rules.days.length === 6 && !rules.days.includes(0) ? 'Monday to Saturday' : rules.days.map((d) => dayNames[d]).join(', ');
 ---
 <BaseLayout title="Contact" description={`Address, telephone, email and directions for ${site.name}, ${site.address.line1}, ${site.address.locality}, ${site.address.city}.`}>
   <PageHeader title="Contact" lede={`The office is on the fifth floor of Gravity Mall, ${site.address.locality}, ${site.address.city}.`}>
@@ -15,6 +23,58 @@ import { site } from '@/config/site';
 
   <section class="section inner" aria-label="Office details">
     <OfficeCard headingLevel="h2" />
+  </section>
+
+  <!-- Online meeting request -->
+  <section class="section inner" id="online-meeting" style="padding-top: 0" aria-labelledby="meeting-title">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4" class="stack">
+        <h2 class="heading-5" id="meeting-title">Online meeting.</h2>
+        <p class="muted" style="line-height: 1.7">
+          Choose a date and time, and a Google Meet invitation is sent to your email. The office receives the same details.
+        </p>
+        <dl class="particulars" style="margin-top: var(--space-3)">
+          <dt>Days</dt><dd>{dayLabel}</dd>
+          <dt>Times</dt><dd>{fmtMin(rules.startMin)} – {fmtMin(rules.endMin)} IST</dd>
+          <dt>Length</dt><dd>{rules.durationMin} minutes</dd>
+        </dl>
+        <p><Tbc label="Hours & partner sign-off" what="online meeting hours and approval of the online meeting feature" /></p>
+      </div>
+
+      <div style="grid-column: 5 / -1">
+        <form class="form" method="post" action="/api/meeting-request" data-meeting-form novalidate>
+          <div class="form__status" role="status" aria-live="polite" data-meeting-status hidden></div>
+          <div class="form__grid">
+            <label class="field"><span>Full name</span><input name="name" autocomplete="name" required maxlength="80" /><small class="field__error" data-error-for="name"></small></label>
+            <label class="field"><span>Email <em class="muted">— the meeting link is sent here</em></span><input name="email" type="email" autocomplete="email" required maxlength="120" /><small class="field__error" data-error-for="email"></small></label>
+            <label class="field"><span>Phone <em class="muted">(optional)</em></span><input name="phone" type="tel" autocomplete="tel" maxlength="20" /><small class="field__error" data-error-for="phone"></small></label>
+            <label class="field"><span>Area <em class="muted">(optional)</em></span>
+              <select name="area">
+                <option value="">Not sure / general</option>
+                {areas.map((a) => <option>{a}</option>)}
+              </select>
+              <small class="field__error" data-error-for="area"></small>
+            </label>
+            <label class="field"><span>Date</span><input name="date" type="date" required data-meeting-date /><small class="field__error" data-error-for="slot"></small></label>
+            <label class="field"><span>Time (IST)</span>
+              <select name="time" required>
+                <option value="">Choose a time</option>
+                {times.map((t) => <option value={t.value}>{t.label}</option>)}
+              </select>
+            </label>
+            <label class="field field--wide"><span>What the meeting is about <em class="muted">(optional, no confidential details)</em></span><textarea name="note" rows="3" maxlength="500"></textarea><small class="field__error" data-error-for="note"></small></label>
+            <label class="visually-hidden" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" required />
+            <span>I understand that requesting a meeting does not create a lawyer–client relationship, and I agree to my details being used to arrange it, as described in the <a href="/privacy">Privacy Notice</a>.</span>
+          </label>
+          <small class="field__error" data-error-for="consent"></small>
+          <small class="field__error" data-error-for="form"></small>
+          <div><button class="btn btn--dark" type="submit" data-meeting-submit>Request meeting</button></div>
+        </form>
+      </div>
+    </div>
   </section>
 
   <section class="section inner" style="padding-top: 0" aria-labelledby="getting-title">

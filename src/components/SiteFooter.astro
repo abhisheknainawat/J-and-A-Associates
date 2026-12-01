@@ -5,6 +5,21 @@ import Monogram from './Monogram.astro';
 
 const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
 const year = new Date().getFullYear();
+
+// Brand marks from Bootstrap Icons (MIT licence), inlined at build time.
+import linkedinSvg from 'bootstrap-icons/icons/linkedin.svg?raw';
+import instagramSvg from 'bootstrap-icons/icons/instagram.svg?raw';
+import youtubeSvg from 'bootstrap-icons/icons/youtube.svg?raw';
+import facebookSvg from 'bootstrap-icons/icons/facebook.svg?raw';
+
+/** Keep only the shapes inside each <svg>; the wrapper is written below. */
+const inner = (svg: string) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+const icons: Record<string, string> = {
+  LinkedIn: inner(linkedinSvg),
+  Instagram: inner(instagramSvg),
+  YouTube: inner(youtubeSvg),
+  Facebook: inner(facebookSvg),
+};
 ---
 <footer class="site-footer inner">
   <div class="site-footer__cols">
@@ -13,14 +28,33 @@ const year = new Date().getFullYear();
         <Monogram />
         <span class="brand__name" aria-hidden="true">{site.name}<small>{site.descriptor}</small></span>
       </a>
-      <p>{site.address.line1}, {site.address.locality}, {site.address.city} {site.address.pin}.</p>
+      <p>{site.name} is a law firm in {site.address.locality}, {site.address.city}, practising in litigation and in legal documentation and advisory work.</p>
+      <ul class="social" role="list" aria-label="The firm elsewhere">
+        {site.social.map((s) => (
+          <li>
+            <a class="social__link" href={s.href} rel="noopener noreferrer" aria-label={s.label}>
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" set:html={icons[s.label] ?? ''} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>Quick contact</h2>
+      <ul>
+        <li class="site-footer__address">{site.address.line1}, {site.address.line2}, {site.address.locality}, {site.address.city}, M.P. {site.address.pin}</li>
+        <li><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={`mailto:${site.emailAlt}`}>{site.emailAlt}</a></li>
+      </ul>
     </div>
     <div>
       <h2>Firm</h2>
       <ul>
         <li><a href="/about">About</a></li>
         <li><a href="/people">People</a></li>
-        <li><a href="/careers">Careers</a></li>
+        <li><a href="/practice-areas">Practice areas</a></li>
+        <li><a href="/careers">Internships</a></li>
         <li><a href="/faq">FAQ</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
@@ -30,17 +64,11 @@ const year = new Date().getFullYear();
       <ul>
         {practice.map((p) => <li><a href={`/practice-areas/${p.id}`}>{p.data.title}</a></li>)}
       </ul>
-    </div>
-    <div>
-      <h2>Legal</h2>
+      <h2 style="margin-top: var(--space-4)">Legal</h2>
       <ul>
         <li><a href="/disclaimer">Disclaimer</a></li>
         <li><a href="/privacy">Privacy Notice</a></li>
         <li><a href="/terms">Terms of Use</a></li>
-      </ul>
-      <h2 style="margin-top: var(--space-4)">Elsewhere</h2>
-      <ul>
-        {site.social.map((s) => <li><a href={s.href} rel="noopener noreferrer">{s.label}</a></li>)}
       </ul>
     </div>
   </div>

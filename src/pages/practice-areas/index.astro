@@ -4,14 +4,18 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import SectionTitle from '@/components/SectionTitle.astro';
 import PracticeCard from '@/components/PracticeCard.astro';
+import Tbc from '@/components/Tbc.astro';
 import { site } from '@/config/site';
 
 const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
 const litigation = practice.filter((p) => p.data.families.includes('Litigation'));
 const advisory = practice.filter((p) => p.data.families.includes('Advisory'));
+
+// Every matter, grouped by practice area, for the "at a glance" index
+const glance = practice.map((p) => ({ id: p.id, title: p.data.title, matters: p.data.matters, pending: p.data.pendingMatters }));
 ---
 <BaseLayout title="Practice areas" description={`Areas of practice of ${site.name}, ${site.address.city}: criminal, family and matrimonial, civil and property, corporate and commercial, and documentation and advisory work.`}>
-  <PageHeader title="Practice areas" lede="The firm's work falls into two families: litigation before courts and tribunals, and advisory work outside them.">
+  <PageHeader title="Practice areas" lede="The firm's work falls into two families: litigation before courts and tribunals, and non-litigation work outside them.">
     <dl class="meta-row meta-row--center" data-reveal>
       <div><dt>Areas</dt><dd>{practice.length}</dd></div>
       <div><dt>Litigation</dt><dd>{litigation.length}</dd></div>
@@ -21,16 +25,40 @@ const advisory = practice.filter((p) => p.data.families.includes('Advisory'));
 
   <section class="section inner" aria-labelledby="lit-title">
     <SectionTitle label="Before courts and tribunals" title="Litigation" id="lit-title" />
+    <p class="text-lg muted" style="max-width: 62ch; margin: calc(-1 * var(--space-4)) 0 var(--space-5)" data-reveal>
+      Litigation is the resolution of disputes through the courts, where each side presents evidence and legal argument and
+      the court decides. The firm's litigation covers criminal cases, matrimonial disputes, civil and property disputes, and
+      corporate and commercial disputes.
+    </p>
     <ul class="card-grid" role="list" data-reveal-group>
       {litigation.map((p) => <li data-reveal><PracticeCard entry={p} /></li>)}
     </ul>
   </section>
 
   <section class="section inner" aria-labelledby="adv-title" style="padding-top: 0">
-    <SectionTitle label="Documentation, notices and compliance" title="Advisory" id="adv-title" />
+    <SectionTitle label="Outside the courtroom" title="Non-litigation" id="adv-title" />
+    <p class="text-lg muted" style="max-width: 62ch; margin: calc(-1 * var(--space-4)) 0 var(--space-5)" data-reveal>
+      Non-litigation work resolves or prevents disputes without going to court: negotiation, mediation and arbitration,
+      the drafting of legal documents and agreements, regulatory compliance, legal notices, and registrations.
+    </p>
     <ul class="card-grid" role="list" data-reveal-group>
       {advisory.map((p) => <li data-reveal><PracticeCard entry={p} /></li>)}
     </ul>
+  </section>
+
+  <section class="section inner" aria-labelledby="glance-title" style="padding-top: 0">
+    <SectionTitle label="Every matter, by area" title="At a glance" id="glance-title" />
+    <div class="glance">
+      {glance.map((g) => (
+        <div class="glance__group" data-reveal>
+          <h3 class="heading-card"><a href={`/practice-areas/${g.id}`}>{g.title}</a></h3>
+          <ul class="glance__list" role="list">
+            {g.matters.map((m) => <li class="tag tag--outline">{m.title}</li>)}
+            {g.pending.map((m) => <li class="tag tag--outline glance__pending">{m.title} <Tbc label="Rule 47" what={`whether to list “${m.title}”`} /></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
     <p class="note" style="margin-top: var(--space-5)">The descriptions on these pages are general information about the firm's work. They are not legal advice.</p>
   </section>
 </BaseLayout>

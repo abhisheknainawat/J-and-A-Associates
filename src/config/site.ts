@@ -27,6 +27,8 @@ export const site = {
   },
   phone: { display: '+91 74899 92968', e164: '+917489992968' },
   email: 'info@jandaassociates.in',
+  /** Second address published in the old website's footer */
+  emailAlt: 'jandaassociates2023@gmail.com',
   whatsapp: '917489992968',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gravity+Mall+Vijay+Nagar+Indore',
 

@@ -15,6 +15,7 @@ J and A Associates, Plot No. 27, 5th Floor, Gravity Mall, Mechanic Nagar Extensi
 | When | What | Purpose |
 | --- | --- | --- |
 | You email, call or message us on WhatsApp | Your name, contact details and what you tell us | To reply to you |
+| You request an online meeting | Your name, email, phone (if given), preferred date and time, area and note | To arrange the meeting: a Google Calendar invitation with a Google Meet link is sent to you, and the firm is notified by email |
 | You apply for an internship | Name, email, phone, college, year of study, field of interest, message and résumé | To assess your application and contact you about it |
 | You visit the website | Technical data such as IP address and browser type, kept by our hosting provider in server logs | To operate and secure the website |
 
@@ -28,7 +29,7 @@ Where we rely on your consent, you can withdraw it at any time by writing to the
 
 ## Who we share it with
 
-Only with service providers who help us run the website and communicate with you, such as our hosting, email and WhatsApp providers, and only to the extent needed. We may also disclose data where the law requires it.
+Only with service providers who help us run the website and communicate with you, such as our hosting, email and WhatsApp providers, and Google (Calendar, Meet and Gmail) for online meetings, and only to the extent needed. We may also disclose data where the law requires it.
 
 ## How long we keep it
 

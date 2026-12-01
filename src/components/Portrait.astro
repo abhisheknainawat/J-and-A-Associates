@@ -1,0 +1,27 @@
+---
+/** Portrait frame: photo when available, initials otherwise. Interim photos are flagged in review builds. */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Tbc from './Tbc.astro';
+
+interface Props {
+  person: CollectionEntry<'people'>;
+  sizes: string;
+  eager?: boolean;
+  showNote?: boolean;
+}
+const { person, sizes, eager = false, showNote = true } = Astro.props;
+const d = person.data;
+const words = d.name.split(' ').filter(Boolean);
+const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
+---
+<div class="portrait" data-reveal="media">
+  {d.portrait
+    ? <Image src={d.portrait} alt={`Portrait of ${d.name}`} widths={[320, 540]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+    : <span class="portrait__initials" aria-hidden="true">{initials}</span>}
+  {showNote && (!d.portrait || d.portraitInterim) && (
+    <span class="portrait__note">
+      <Tbc label={d.portrait ? 'Interim photo' : 'Portrait to commission'} what={`portrait of ${d.name}`} />
+    </span>
+  )}
+</div>

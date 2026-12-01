@@ -10,7 +10,7 @@ matters:
   - { title: Injunction, note: Suits and applications to restrain action }
   - { title: Succession, note: Succession certificates }
   - { title: Probate, note: Probate and execution of wills }
-  - { title: Title search, note: Examination of title documents }
+  - { title: Search title, note: Examination of title documents before a transaction }
   - { title: Property registration, note: Conveyance deeds and registration }
   - { title: RERA registration, note: Registration under the Real Estate (Regulation and Development) Act }
 procedureTitle: How a civil suit proceeds

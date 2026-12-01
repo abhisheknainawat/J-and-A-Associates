@@ -13,5 +13,6 @@ courts: null
 practiceSummary: null
 practiceAreas: null
 email: info@jandaassociates.in
-portrait: null
+portrait: ../../assets/current-site/people/akhil-singh-thakur.jpg
+portraitInterim: true
 ---

@@ -8,7 +8,7 @@ matters:
   - { title: Anticipatory bail, note: Applications before arrest }
   - { title: Regular bail, note: Applications after arrest }
   - { title: Quashing, note: Petitions to quash FIRs and criminal proceedings }
-  - { title: Defence at trial, note: Representation of the accused }
+  - { title: Defence at trial, note: Defence of the accused at trial }
   - { title: Appeals, note: Appeals against conviction }
 procedureTitle: How a criminal case proceeds
 procedureReviewed: false

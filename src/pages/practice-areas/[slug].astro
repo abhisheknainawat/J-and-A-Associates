@@ -54,6 +54,13 @@ const n = String(d.order).padStart(2, '0');
                 <p class="muted">{m.note}</p>
               </li>
             ))}
+            {d.pendingMatters.map((m) => (
+              <li class="info-card info-card--pending" style="padding: 20px">
+                <p class="heading-card">{m.title}</p>
+                <p class="muted">{m.note}</p>
+                <p style="margin-top: 8px"><Tbc label="Partner to confirm · Rule 47" what={`whether to list “${m.title}” (${d.title}); advocates may not carry on business`} /></p>
+              </li>
+            ))}
           </ul>
         </section>
 

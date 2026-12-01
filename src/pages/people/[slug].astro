@@ -1,11 +1,11 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import SectionTitle from '@/components/SectionTitle.astro';
 import PersonCard from '@/components/PersonCard.astro';
 import Particulars from '@/components/Particulars.astro';
+import Portrait from '@/components/Portrait.astro';
 import Tbc from '@/components/Tbc.astro';
 import { site } from '@/config/site';
 
@@ -18,8 +18,6 @@ interface Props { person: CollectionEntry<'people'>; all: CollectionEntry<'peopl
 const { person, all } = Astro.props;
 const d = person.data;
 const others = all.filter((p) => p.id !== person.id);
-const words = d.name.split(' ');
-const initials = (words[0][0] + words[words.length - 1][0]).toUpperCase();
 const summary = [d.designationConfirmed ? d.designation + (d.courts?.length ? `, ${d.courts[0]}` : '') : null, d.practiceSummary ? `Practises in ${d.practiceSummary.toLowerCase()}` : null]
   .filter(Boolean).join('. ');
 
@@ -43,12 +41,8 @@ const personLd = {
 
   <section class="section inner" style="padding-bottom: 0">
     <div class="grid-12" style="align-items: start">
-      <div style="grid-column: 1 / span 5" data-reveal>
-        <div class="portrait">
-          {d.portrait
-            ? <Image src={d.portrait} alt={`Portrait of ${d.name}`} widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 40vw" loading="eager" />
-            : <><span class="portrait__initials" aria-hidden="true">{initials}</span><span class="portrait__note"><Tbc label="Portrait to commission" what={`portrait of ${d.name}`} /></span></>}
-        </div>
+      <div style="grid-column: 1 / span 5">
+        <Portrait person={person} sizes="(max-width: 900px) 100vw, 40vw" eager />
       </div>
       <div style="grid-column: 7 / -1" class="stack" data-reveal>
         <h2 class="text-default muted">Professional particulars</h2>

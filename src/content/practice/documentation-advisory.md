@@ -5,12 +5,17 @@ families: [Advisory]
 summary: Agreements and MOUs, legal notices, trademark matters, consumer complaints, and pre-mediation counselling.
 lede: The firm drafts and reviews legal documents, issues notices, and advises on matters that do not, or need not yet, reach a court.
 matters:
-  - { title: Agreements, note: Business contracts, MOUs, RFPs and employment agreements }
-  - { title: Legal notices, note: Cease and desist, default, eviction, breach and demand notices }
-  - { title: Trademark and IPR, note: Registration and related filings }
-  - { title: Consumer complaints, note: Complaints before consumer commissions }
+  - { title: Drafting, note: Legal documents, contracts and agreements, drafted for clarity and enforceability }
+  - { title: Agreements and compliance, note: Business contracts, joint ventures, codes of conduct, by-laws, privacy policies and employee agreements }
+  - { title: Legal notices, note: Cease and desist, default, eviction, breach of contract and demand notices }
+  - { title: RFPs and MOUs, note: Requests for proposal and memoranda of understanding }
+  - { title: Trademark and IPR, note: Trademark and IPR registration }
+  - { title: Consumer disputes, note: Complaints before consumer commissions }
   - { title: Society registration, note: Registration of societies }
   - { title: Pre-mediation counselling, note: Advice before mediation }
+pendingMatters:
+  - { title: E-stamp and registry, note: Digital stamp duty and registration of documents }
+  - { title: Trade licence, note: Trade licence applications }
 procedureTitle: How a legal notice works
 procedureReviewed: false
 advocates: null

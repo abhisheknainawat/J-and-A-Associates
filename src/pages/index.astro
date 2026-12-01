@@ -8,19 +8,44 @@ import FaqList from '@/components/FaqList.astro';
 import OfficeCard from '@/components/OfficeCard.astro';
 import Tbc from '@/components/Tbc.astro';
 import { site } from '@/config/site';
+import { Image } from 'astro:assets';
+import officeFiles from '@/assets/current-site/office/office-files.jpg';
 
 const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
 const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 const faqs = (await getCollection('faqs', (f) => f.data.home)).sort((a, b) => a.data.order - b.data.order);
+// Split the name into words of letters, with a running index for the stagger
+let charIndex = 0;
+const nameWords = site.name.split(' ').map((text) => { const w = { text, start: charIndex }; charIndex += text.length; return w; });
+const practiceTitles = practice.map((p) => p.data.title);
 ---
 <BaseLayout title="Home">
   <!-- Hero -->
   <section class="hero inner" aria-labelledby="hero-title">
-    <p class="text-default hero__label" data-reveal>Law firm · {site.address.city}, {site.address.state}</p>
-    <h1 class="heading-1 hero__title" id="hero-title" data-reveal>{site.name}</h1>
+    <p class="text-default hero__label">Law firm · {site.address.city}, {site.address.state}</p>
+    <!-- Name: letters rise out of a soft blur, staggered (pure CSS, runs once on load).
+         Screen readers and search engines get the plain name from the hidden span. -->
+    <h1 class="heading-1 hero__title" id="hero-title">
+      <span class="visually-hidden">{site.name}</span>
+      <span class="reveal-name" aria-hidden="true">
+        {nameWords.map((word, w) => (
+          <>{w > 0 && ' '}<span class="rn-word">{[...word.text].map((ch, k) => <span class="rn-ch" style={`--i:${word.start + k}`}>{ch}</span>)}</span></>
+        ))}
+      </span>
+    </h1>
+
+    <!-- Practice areas: a rolling word reel. Each area slides up and out as the
+         next slides in; the reel resizes to the word so the line stays centred. -->
+    <p class="hero__reel heading-5">
+      <span class="visually-hidden">Practice areas: {practiceTitles.join(', ')}.</span>
+      <span class="reel" aria-hidden="true" data-reel>
+        {practiceTitles.map((t, i) => <span class:list={['reel__word', i === 0 && 'is-active']}>{t}</span>)}
+      </span>
+    </p>
+
     <div class="hero__byline" data-reveal>
       <p class="text-lg muted" style="max-width: 46ch; margin-inline: auto">
-        Advocates in {site.address.locality}, {site.address.city}, practising in litigation and in legal documentation and advisory work.
+        A firm of advocates in {site.address.locality}, {site.address.city}, handling litigation and legal documentation and advisory work.
       </p>
     </div>
     <dl class="meta-row meta-row--center" style="margin-top: var(--space-4)" data-reveal>
@@ -28,8 +53,18 @@ const faqs = (await getCollection('faqs', (f) => f.data.home)).sort((a, b) => a.
       <div><dt>Office</dt><dd>Gravity Mall, {site.address.locality}</dd></div>
       <div><dt>Telephone</dt><dd><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></dd></div>
     </dl>
-    <div class="hero__media" data-reveal>
-      <div class="panel panel--hero">
+    <div class="hero__media">
+      <div class="panel panel--hero" data-reveal="media">
+        <Image
+          class="panel__img"
+          src={officeFiles}
+          alt="Members of the firm reviewing case files at the office in Vijay Nagar"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(max-width: 1440px) calc(100vw - 80px), 1360px"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <span class="panel__note"><Tbc label="Interim photo" what="hero photograph (taken from the old website)" /></span>
         <ul class="panel__list" aria-label="Practice areas">
           {practice.map((p) => <li>{p.data.title.replace(/ Matters$/, '')}</li>)}
         </ul>
@@ -42,7 +77,7 @@ const faqs = (await getCollection('faqs', (f) => f.data.home)).sort((a, b) => a.
   </section>
 
   <!-- The firm -->
-  <section class="section inner" aria-labelledby="firm-title">
+  <section class="section inner" id="firm" aria-labelledby="firm-title">
     <div class="grid-12">
       <div style="grid-column: 1 / span 4"><h2 class="text-default" id="firm-title" data-reveal>The firm</h2></div>
       <div style="grid-column: 5 / -1" class="stack" data-reveal>
@@ -62,7 +97,7 @@ const faqs = (await getCollection('faqs', (f) => f.data.home)).sort((a, b) => a.
   </section>
 
   <!-- Practice areas -->
-  <section class="section inner" aria-labelledby="practice-title" style="padding-top: 0">
+  <section class="section inner" id="practice" aria-labelledby="practice-title" style="padding-top: 0">
     <SectionTitle label="Practice areas" title="Practice" id="practice-title" action={{ href: '/practice-areas', label: 'All practice areas' }} />
     <ul class="card-grid" role="list" data-reveal-group>
       {practice.map((p) => <li data-reveal><PracticeCard entry={p} /></li>)}
@@ -83,7 +118,7 @@ const faqs = (await getCollection('faqs', (f) => f.data.home)).sort((a, b) => a.
   </section>
 
   <!-- People -->
-  <section class="section inner" aria-labelledby="people-title" style="padding-top: 0">
+  <section class="section inner" id="people" aria-labelledby="people-title" style="padding-top: 0">
     <SectionTitle label="The advocates" title="People" id="people-title" action={{ href: '/people', label: 'All people' }} />
     <ul class="card-grid card-grid--3" role="list" data-reveal-group>
       {people.map((p) => <li data-reveal><PersonCard person={p} /></li>)}
@@ -91,7 +126,7 @@ const faqs = (await getCollection('faqs', (f) => f.data.home)).sort((a, b) => a.
   </section>
 
   <!-- Questions -->
-  <section class="section inner" aria-labelledby="questions-title" style="padding-top: 0">
+  <section class="section inner" id="questions" aria-labelledby="questions-title" style="padding-top: 0">
     <div class="grid-12">
       <div style="grid-column: 1 / span 4" class="stack" data-reveal>
         <span class="text-default">Questions</span>
@@ -103,7 +138,7 @@ const faqs = (await getCollection('faqs', (f) => f.data.home)).sort((a, b) => a.
   </section>
 
   <!-- Office -->
-  <section class="inner" aria-label="Office">
+  <section class="inner section--office" id="office" aria-label="Office">
     <OfficeCard />
   </section>
 </BaseLayout>
