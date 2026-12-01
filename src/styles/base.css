@@ -36,6 +36,12 @@ strong, b { font-weight: var(--fw-bold); }
 
 ::selection { background: var(--c-ink); color: var(--c-white); }
 
+/* No text caret on ordinary content. Browsers in caret-browsing mode (F7 in
+   Chrome/Edge) otherwise leave a blinking cursor wherever you click. Form
+   fields keep their normal caret. */
+html { caret-color: transparent; }
+input, textarea, select, [contenteditable]:not([contenteditable="false"]) { caret-color: auto; }
+
 :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; border-radius: 4px; }
 
 /* ---- Type ------------------------------------------------------------- */
