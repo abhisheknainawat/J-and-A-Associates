@@ -1,6 +1,7 @@
 ---
 title: Family & Matrimonial
 order: 2
+seoTitle: "Family, Divorce & Matrimonial Lawyers in Indore"
 families: [Litigation]
 image: ../../assets/practice/family-matrimonial.jpg
 imageAlt: "Two gold wedding bands"

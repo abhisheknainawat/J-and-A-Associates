@@ -14,7 +14,7 @@ const advisory = practice.filter((p) => p.data.families.includes('Advisory'));
 // Every matter, grouped by practice area, for the "at a glance" index
 const glance = practice.map((p) => ({ id: p.id, title: p.data.title, matters: p.data.matters, pending: p.data.pendingMatters }));
 ---
-<BaseLayout title="Practice areas" description={`Areas of practice of ${site.name}, ${site.address.city}: criminal, family and matrimonial, civil and property, corporate and commercial, and documentation and advisory work.`}>
+<BaseLayout title={`Practice Areas · Lawyers in ${site.address.city}`} description={`Criminal, family and divorce, civil and property, corporate and commercial law, and legal documentation: the practice areas of ${site.name}, ${site.address.locality}, ${site.address.city}.`}>
   <PageHeader title="Practice areas" lede="The firm's work falls into two families: litigation before courts and tribunals, and non-litigation work outside them.">
     <dl class="meta-row meta-row--center" data-reveal>
       <div><dt>Areas</dt><dd>{practice.length}</dd></div>

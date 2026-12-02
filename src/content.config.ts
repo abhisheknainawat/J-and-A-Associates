@@ -41,6 +41,8 @@ const practice = defineCollection({
     title: z.string(),
     order: z.number(),
     families: z.array(z.enum(['Litigation', 'Advisory'])).min(1),
+    /** Search-result title, factual (e.g. "Criminal Lawyers in Indore"); never "best"/"top". */
+    seoTitle: z.string().optional(),
     /** Card and banner image (stock photos for now; credits in src/assets/practice/CREDITS.md) */
     image: image().optional(),
     imageAlt: z.string().default(''),

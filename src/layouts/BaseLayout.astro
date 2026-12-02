@@ -4,6 +4,7 @@ import '@/styles/base.css';
 import '@/styles/components.css';
 import fontLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import fontLatinExt from '@fontsource-variable/inter-tight/files/inter-tight-latin-ext-wght-normal.woff2?url';
+import { getCollection } from 'astro:content';
 import { site, isReview } from '@/config/site';
 import TopBar from '@/components/TopBar.astro';
 import Dock from '@/components/Dock.astro';
@@ -27,15 +28,27 @@ if (!site.nameConfirmed && !isReview) {
 }
 
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
-const fullTitle = isHome ? `${site.name} — ${site.descriptor}` : `${title} — ${site.name}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+// Titles carry the place people search for ("Vijay Nagar, Indore") in factual terms only.
+// No "best"/"top"/"No. 1": Bar Council Rule 36, and Google treats it as keyword stuffing.
+const fullTitle = isHome
+  ? `${site.name} | Law Firm & Advocates in ${site.address.locality}, ${site.address.city}`
+  : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), site.url).href;
+const ogImage = new URL('/og.png', site.url).href;
 
+const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
+
+// The firm as a local legal business: what search engines use for local results.
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'LegalService',
   '@id': `${site.url}/#firm`,
   name: site.name,
+  alternateName: ['J & A Associates', 'JandA Associates'],
+  description: site.description,
   url: site.url,
+  logo: new URL('/icon-512.png', site.url).href,
+  image: ogImage,
   telephone: site.phone.e164,
   email: site.email,
   address: {
@@ -46,6 +59,29 @@ const orgLd = {
     postalCode: site.address.pin,
     addressCountry: site.address.country,
   },
+  ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
+  hasMap: site.mapsUrl,
+  areaServed: [
+    { '@type': 'Place', name: `${site.address.locality}, ${site.address.city}` },
+    { '@type': 'City', name: site.address.city },
+    { '@type': 'State', name: site.address.state },
+  ],
+  knowsAbout: practice.map((p) => p.data.title),
+  knowsLanguage: site.languages ?? undefined,
+  sameAs: site.social.map((s) => s.href),
+  ...(site.hours
+    ? { openingHours: site.hours.map((h) => `${h.days} ${h.time}`) }
+    : {}),
+};
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  url: site.url,
+  inLanguage: 'en-IN',
+  publisher: { '@id': `${site.url}/#firm` },
 };
 
 const fontFaces = `
@@ -65,18 +101,33 @@ const fontFaces = `
     {(noindex || isReview) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#f8f8f8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
     <style set:html={fontFaces}></style>
 
+    <!-- Local signals -->
+    <meta name="geo.region" content="IN-MP" />
+    <meta name="geo.placename" content={`${site.address.locality}, ${site.address.city}`} />
+
+    <!-- Social / share previews -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_IN" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} — Advocates, ${site.address.locality}, ${site.address.city}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
-    <script type="application/ld+json" set:html={JSON.stringify([orgLd, ...jsonLd])} />
+    <script type="application/ld+json" set:html={JSON.stringify([orgLd, websiteLd, ...jsonLd])} />
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>

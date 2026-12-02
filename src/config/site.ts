@@ -31,6 +31,8 @@ export const site = {
   emailAlt: 'jandaassociates2023@gmail.com',
   whatsapp: '917489992968',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gravity+Mall+Vijay+Nagar+Indore',
+  /** Exact map pin of the office (copy from the firm's verified Google Business Profile). */
+  geo: null as null | { lat: number; lng: number },
 
   /** e.g. [{ days: 'Monday – Friday', time: '10:00 – 18:00' }] */
   hours: null as null | { days: string; time: string }[],

@@ -1,6 +1,7 @@
 ---
 title: Documentation & Advisory
 order: 5
+seoTitle: "Legal Documentation & Advisory in Indore"
 families: [Advisory]
 image: ../../assets/practice/documentation-advisory.jpg
 imageAlt: "A fountain pen writing in ink on paper"

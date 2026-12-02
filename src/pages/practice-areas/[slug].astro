@@ -26,8 +26,30 @@ const faqs = (await getCollection('faqs', (f) => f.data.practice.some((r) => r.i
   .sort((a, b) => a.data.order - b.data.order);
 const others = all.filter((p) => p.id !== entry.id).slice(0, 2);
 const n = String(d.order).padStart(2, '0');
+
+const pageUrl = new URL(`/practice-areas/${entry.id}`, site.url).href;
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: `${d.title} · ${site.name}`,
+  serviceType: d.title,
+  description: d.summary,
+  url: pageUrl,
+  provider: { '@id': new URL('/#firm', site.url).href },
+  areaServed: { '@type': 'City', name: site.address.city },
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', site.url).href },
+    { '@type': 'ListItem', position: 2, name: 'Practice areas', item: new URL('/practice-areas', site.url).href },
+    { '@type': 'ListItem', position: 3, name: d.title, item: pageUrl },
+  ],
+};
 ---
-<BaseLayout title={d.title} description={`${d.title} at ${site.name}, ${site.address.city}: ${d.summary}`} dockAutoHide>
+<BaseLayout title={d.seoTitle ?? d.title} description={`${d.summary} ${site.name}, advocates in ${site.address.locality}, ${site.address.city}.`} jsonLd={[serviceLd, breadcrumbLd]} dockAutoHide>
   <PageHeader title={d.title} lede={d.lede} crumbs={[{ label: 'Practice areas', href: '/practice-areas' }]}>
     <dl class="meta-row meta-row--center" data-reveal>
       <div><dt>Practice</dt><dd>{d.families.join(' · ')}</dd></div>

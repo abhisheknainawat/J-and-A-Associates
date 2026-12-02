@@ -13,7 +13,7 @@ import officeMeeting from '@/assets/current-site/office/office-meeting.jpg';
 const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 const practice = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="About the firm" description={`About ${site.name}, a law firm in ${site.address.locality}, ${site.address.city}: its work, courts of practice and advocates.`}>
+<BaseLayout title={`About the Firm · Advocates in ${site.address.locality}, ${site.address.city}`} description={`${site.name} is a law firm of advocates in ${site.address.locality}, ${site.address.city}, Madhya Pradesh, handling criminal, family, civil, property and commercial litigation and legal documentation.`}>
   <PageHeader title="About the firm" lede={`${site.name} is a law firm in ${site.address.locality}, ${site.address.city}. Its advocates handle litigation and advisory work.`}>
     <dl class="meta-row meta-row--center" data-reveal>
       <div><dt>Established</dt><dd>{site.established ?? <Tbc what="year established" />}</dd></div>

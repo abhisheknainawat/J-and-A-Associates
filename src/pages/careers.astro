@@ -7,7 +7,7 @@ import { site } from '@/config/site';
 const fields = ['Litigation', 'Non-litigation'];
 const endpoint = site.internshipFormEndpoint;
 ---
-<BaseLayout title="Careers and internships" description={`Internships at ${site.name}, ${site.address.city}.`}>
+<BaseLayout title={`Law Internships in ${site.address.city}`} description={`Internships for law students at ${site.name}, a law firm in ${site.address.locality}, ${site.address.city}: litigation and non-litigation work.`}>
   <PageHeader title="Internships" lede="The firm takes law students as interns in its litigation and non-litigation work." />
 
   <section class="section inner">

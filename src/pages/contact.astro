@@ -13,7 +13,7 @@ const times = timeOptions();
 const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const dayLabel = rules.days.length === 6 && !rules.days.includes(0) ? 'Monday to Saturday' : rules.days.map((d) => dayNames[d]).join(', ');
 ---
-<BaseLayout title="Contact" description={`Address, telephone, email and directions for ${site.name}, ${site.address.line1}, ${site.address.locality}, ${site.address.city}.`}>
+<BaseLayout title={`Contact · Law Office in ${site.address.locality}, ${site.address.city}`} description={`Address, phone, email, WhatsApp and directions for ${site.name}, 5th Floor, Gravity Mall, ${site.address.locality}, ${site.address.city} ${site.address.pin}. Request an online meeting.`}>
   <PageHeader title="Contact" lede={`The office is on the fifth floor of Gravity Mall, ${site.address.locality}, ${site.address.city}.`}>
     <dl class="meta-row meta-row--center" data-reveal>
       <div><dt>Telephone</dt><dd><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></dd></div>

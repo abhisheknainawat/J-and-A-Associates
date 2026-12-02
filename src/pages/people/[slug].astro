@@ -28,9 +28,11 @@ const personLd = {
   ...(d.designationConfirmed ? { jobTitle: d.designation } : {}),
   worksFor: { '@id': `${site.url}/#firm` },
   url: new URL(`/people/${person.id}`, site.url).href,
+  workLocation: { '@type': 'Place', name: `${site.address.locality}, ${site.address.city}` },
+  ...(d.practiceSummary ? { knowsAbout: d.practiceSummary } : {}),
 };
 ---
-<BaseLayout title={d.name} description={`${d.name}${d.designationConfirmed ? `, ${d.designation}` : ''} — ${site.name}, ${site.address.city}.`} jsonLd={[personLd]}>
+<BaseLayout title={`${d.name} · Advocate, ${site.address.city}`} description={`${d.name}${d.designationConfirmed ? `, ${d.designation}` : ''} — ${site.name}, ${site.address.locality}, ${site.address.city}.${d.practiceSummary ? ` Practises in ${d.practiceSummary.toLowerCase()}.` : ''}`} jsonLd={[personLd]}>
   <PageHeader title={d.name} crumbs={[{ label: 'People', href: '/people' }]}>
     <dl class="meta-row meta-row--center" data-reveal>
       <div><dt>Designation</dt><dd>{d.designation}{!d.designationConfirmed && <> <Tbc label="Title" what={`designation of ${d.name}`} /></>}</dd></div>

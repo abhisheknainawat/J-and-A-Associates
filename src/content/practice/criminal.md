@@ -1,6 +1,7 @@
 ---
 title: Criminal Matters
 order: 1
+seoTitle: "Criminal Lawyers in Indore"
 families: [Litigation]
 image: ../../assets/practice/criminal.jpg
 imageAlt: "Bronze statue of Lady Justice holding the scales"

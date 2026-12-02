@@ -7,7 +7,7 @@ import { site } from '@/config/site';
 
 const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="People" description={`The advocates of ${site.name}, ${site.address.city}.`}>
+<BaseLayout title={`Our Advocates · ${site.address.city}`} description={`The advocates of ${site.name}, ${site.address.locality}, ${site.address.city}, with their Bar Council particulars and areas of practice.`}>
   <PageHeader title="People" lede="The members of the firm. Each profile lists the particulars the Bar Council of India permits advocates to publish." />
   <section class="section inner" aria-labelledby="members-title">
     <h2 class="visually-hidden" id="members-title">Members of the firm</h2>

@@ -1,6 +1,7 @@
 ---
 title: Civil & Property
 order: 3
+seoTitle: "Civil & Property Lawyers in Indore"
 families: [Litigation, Advisory]
 image: ../../assets/practice/civil-property.jpg
 imageAlt: "House keys handed over at a doorway"

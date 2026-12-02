@@ -1,6 +1,7 @@
 ---
 title: Corporate & Commercial
 order: 4
+seoTitle: "Corporate & Commercial Lawyers in Indore"
 families: [Litigation, Advisory]
 image: ../../assets/practice/corporate-commercial.jpg
 imageAlt: "Glass office towers seen from below"
