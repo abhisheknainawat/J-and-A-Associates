@@ -3,6 +3,7 @@
  * All times are India Standard Time (UTC+05:30, no daylight saving).
  */
 
+import { escapeHtml } from './http';
 import './env';
 
 export const TIME_ZONE = 'Asia/Kolkata';
@@ -126,18 +127,7 @@ export const fmtMin = (min: number) => {
   return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
 };
 
-/** Very small in-memory rate limiter (per server instance). */
-const hits = new Map<string, number[]>();
-export function rateLimited(key: string, limit = 5, windowMs = 3_600_000): boolean {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
-  recent.push(now);
-  hits.set(key, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > limit;
-}
-
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const esc = escapeHtml;
 
 /** Text that appears in the calendar invitation the client receives. */
 export function inviteDescription(r: MeetingRequest, firmName: string): string {

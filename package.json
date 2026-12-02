@@ -11,10 +11,11 @@
     "preview": "astro preview",
     "check": "astro check",
     "design-system": "node scripts/serve.mjs",
-    "google:auth": "node scripts/google-auth.mjs"
+    "google:auth": "node scripts/google-auth.mjs",
+    "feedback:admin": "node scripts/feedback-admin.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.14",

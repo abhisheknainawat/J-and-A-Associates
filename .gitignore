@@ -2,6 +2,10 @@ node_modules/
 dist/
 .astro/
 .env
+# Client feedback database (confidential) and its backups
+data/
+*.sqlite
+*.sqlite-*
 .env.*
 !.env.example
 .DS_Store

@@ -1,0 +1,6 @@
+---
+/** Read-only 1–5 star rating (styles in feedback.css). */
+interface Props { value: number }
+const value = Math.max(0, Math.min(5, Math.round(Astro.props.value)));
+---
+<span class="score" role="img" aria-label={`${value} out of 5`}>{'★'.repeat(value)}<span class="off">{'★'.repeat(5 - value)}</span></span>

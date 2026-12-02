@@ -1,0 +1,128 @@
+---
+/**
+ * Public feedback page. Anyone can post feedback; nothing appears here until an
+ * admin reviews it at /admin. Approved feedback is shown here only if
+ * FEEDBACK_SHOW_PUBLIC=true (off by default: BCI Rule 36).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import '@/styles/feedback.css';
+import { site } from '@/config/site';
+import { directory } from '@/lib/feedback/directory';
+import { LIMITS, addSubmission, fmtDate, publicFeedback, showPublic, validate } from '@/lib/feedback/model';
+import { notifyFirm } from '@/lib/feedback/mail';
+import { clientIp, errorMessage, rateLimited } from '@/lib/http';
+import Stars from '@/components/Stars.astro';
+
+export const prerender = false;
+
+const dir = await directory();
+let errors: Record<string, string> = {};
+let values: Record<string, string> = {};
+
+if (Astro.request.method === 'POST') {
+  const ip = clientIp(Astro);
+  const form = await Astro.request.formData();
+  values = Object.fromEntries([...form].map(([k, v]) => [k, String(v)]));
+  if (form.get('website')) return Astro.redirect('/feedback?sent=1#share', 303); // bot trap: pretend success
+  if (rateLimited(`feedback:${ip}`, 5)) {
+    errors = { form: 'Too many submissions from this connection. Please try again later.' };
+  } else {
+    const v = validate(form, dir.practices.map((p) => p.id));
+    if (v.ok) {
+      addSubmission(v.value);
+      notifyFirm({ adminLink: `${Astro.url.origin}/admin`, firmName: site.name })
+        .catch((e) => console.error('[feedback] notification failed:', errorMessage(e)));
+      return Astro.redirect('/feedback?sent=1#share', 303);
+    }
+    errors = v.errors;
+  }
+  Astro.response.status = 400;
+}
+
+const sent = Astro.url.searchParams.get('sent') === '1';
+const live = showPublic();
+const items = publicFeedback();
+const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.75 5.86 6.42.73-4.77 4.36 1.3 6.33L12 16.9l-5.7 3.18 1.3-6.33L2.83 9.39l6.42-.73L12 2.8z"/></svg>';
+const words = ['', 'Very poor', 'Poor', 'Satisfactory', 'Good', 'Excellent'];
+---
+<BaseLayout title="Client Feedback" description={`Share feedback on the service you received from ${site.name}, ${site.address.locality}, ${site.address.city}.`}>
+  <PageHeader title="Feedback" lede="Tell us about the service you received. Every submission is read by the firm." />
+
+  {items.length > 0 && (
+    <section class="section inner" aria-labelledby="fb-title">
+      <h2 class="heading-5" id="fb-title" style="margin-bottom: var(--space-4)">What clients have said.</h2>
+      <ul class="fb-list" role="list">
+        {items.map((f) => (
+          <li class="fb-card">
+            <Stars value={f.rating} />
+            <p class="fb-card__msg">{f.message}</p>
+            <p class="fb-card__by"><strong>{f.name}</strong>{f.practice && <> · {dir.practiceName(f.practice)}</>} · {fmtDate(f.created_at)}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="note" style="margin-top: var(--space-4)">This feedback reflects individual clients' views of the firm's service. It does not indicate the outcome of any matter, and results depend on the facts of each case.</p>
+    </section>
+  )}
+
+  <section class="section inner" id="share" style={items.length ? 'padding-top: 0' : undefined} aria-labelledby="share-title">
+    <div class="grid-12">
+      <div style="grid-column: 1 / span 4" class="stack">
+        <h2 class="heading-5" id="share-title">Share your feedback.</h2>
+        <p class="muted" style="line-height: 1.7">Please describe the service you received: how you were treated, kept informed and how your matter was handled. The outcome of a case depends on its facts and the court, so please rate the service rather than the result.</p>
+        <p class="muted" style="line-height: 1.7">{live
+          ? 'Feedback is reviewed by the firm before anything appears on this website. Your email address is never shown.'
+          : 'Your feedback is read only within the firm and is used to improve its service. It is not published.'}</p>
+      </div>
+
+      <div style="grid-column: 5 / -1">
+        {sent ? (
+          <div class="form__status form__status--ok" role="status">
+            Thank you. Your feedback has been received and will be reviewed by the firm.
+          </div>
+        ) : (
+          <form class="form" method="post" action="/feedback#share" novalidate>
+            {errors.form && <p class="form__status form__status--error" role="alert">{errors.form}</p>}
+            {Object.keys(errors).length > 0 && !errors.form && <p class="form__status form__status--error" role="alert">Please check the highlighted fields.</p>}
+            <div class="form__grid">
+              <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength={LIMITS.name} value={values.name} /><small class="field__error">{errors.name}</small></label>
+              <label class="field"><span>Email <em class="muted">(optional, never shown)</em></span><input name="email" type="email" autocomplete="email" maxlength={LIMITS.email} value={values.email} /><small class="field__error">{errors.email}</small></label>
+              <label class="field field--wide"><span>Area of your matter <em class="muted">(optional)</em></span>
+                <select name="practice">
+                  <option value="">Prefer not to say</option>
+                  {dir.practices.map((p) => <option value={p.id} selected={values.practice === p.id}>{p.name}</option>)}
+                </select>
+                <small class="field__error">{errors.practice}</small>
+              </label>
+              <fieldset class="rating-field field--wide" style="border: 0; padding: 0; margin: 0">
+                <legend style="margin-bottom: 6px">Your rating of our service</legend>
+                <div class="stars">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <>
+                      <input type="radio" id={`rating-${n}`} name="rating" value={n} required checked={values.rating === String(n)} />
+                      <label for={`rating-${n}`} title={words[n]}><Fragment set:html={star} /><span class="visually-hidden">{n} of 5, {words[n]}</span></label>
+                    </>
+                  ))}
+                </div>
+                <small class="field__error">{errors.rating}</small>
+              </fieldset>
+              <label class="field field--wide"><span>Your feedback</span><textarea name="message" rows="5" required minlength={LIMITS.minMessage} maxlength={LIMITS.message}>{values.message}</textarea><small class="field__error">{errors.message}</small></label>
+              <label class="visually-hidden" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <label class="consent">
+              <input type="checkbox" name="consent" required checked={values.consent === 'on'} />
+              <span>
+                {live
+                  ? 'I agree that, after review, this feedback may be shown on this website with my first name and last initial.'
+                  : 'I agree to the firm keeping this feedback to review its service. It will not be published.'}
+                {' '}I have not included confidential details of my matter. You can ask for it to be deleted at any time by writing to <a href={`mailto:${site.email}?subject=Privacy`}>{site.email}</a>. See the <a href="/privacy">Privacy Notice</a>.
+              </span>
+            </label>
+            <small class="field__error">{errors.consent}</small>
+            <div><button class="btn btn--dark" type="submit">Send feedback</button></div>
+          </form>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,93 @@
+---
+/**
+ * The whole admin module: review feedback posted on the website.
+ * Approve = may be shown on /feedback (while public display is on). Reject = never shown.
+ */
+import PrivateLayout from '@/layouts/PrivateLayout.astro';
+import '@/styles/feedback.css';
+import Stars from '@/components/Stars.astro';
+import { csrfOk, currentAdmin } from '@/lib/feedback/auth';
+import { directory } from '@/lib/feedback/directory';
+import { STATUSES, counts, fmtDate, isStatus, listByStatus, publicName, remove, setStatus, showPublic } from '@/lib/feedback/model';
+
+export const prerender = false;
+
+const admin = currentAdmin(Astro.cookies);
+if (!admin) return Astro.redirect(`/admin/login?next=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`, 303);
+
+const tabParam = Astro.url.searchParams.get('tab');
+const tab = isStatus(tabParam) ? tabParam : 'pending';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (!csrfOk(form, admin)) return new Response('Forbidden', { status: 403 });
+  const id = Number(form.get('id'));
+  const action = String(form.get('action'));
+  if (Number.isInteger(id)) {
+    if (action === 'approve') setStatus(id, 'approved', admin.id);
+    else if (action === 'reject') setStatus(id, 'rejected', admin.id);
+    else if (action === 'delete') remove(id);
+  }
+  return Astro.redirect(`/admin?tab=${tab}`, 303);
+}
+
+const dir = await directory();
+const n = counts();
+const items = listByStatus(tab);
+const live = showPublic();
+---
+<PrivateLayout title="Feedback" admin={admin}>
+  <div class="pv-stack" style="gap: var(--space-4)">
+    <div>
+      <h1 class="pv-h1">Feedback</h1>
+      <p class="pv-lede">{live
+        ? <>Feedback posted on the website. Approve it and it appears on the <a href="/feedback">feedback page</a> straight away. Reject it to keep it off the site.</>
+        : 'Feedback posted on the website. Read each item and mark it approved or rejected. Feedback is kept within the firm and is not published.'}</p>
+    </div>
+
+    {!live && (
+      <p class="pv-callout">
+        <strong>Feedback is not published.</strong>{' '}
+        Bar Council of India Rule 36 treats testimonials as advertising, so approved feedback stays internal. Displaying it needs a partner's written sign-off and <code>FEEDBACK_SHOW_PUBLIC=true</code> in <code>.env</code>.
+      </p>
+    )}
+
+    <nav class="tabs" aria-label="Filter by status">
+      {STATUSES.map((s) => (
+        <a href={`/admin?tab=${s.key}`} aria-current={tab === s.key ? 'page' : undefined}>{s.label}<span class="tabs__n">{n[s.key]}</span></a>
+      ))}
+    </nav>
+
+    {items.length === 0 ? (
+      <p class="pv-card empty">{tab === 'pending' ? 'Nothing waiting for review.' : `No ${tab} feedback.`}</p>
+    ) : (
+      <ul class="pv-stack" role="list" style="gap: var(--space-3); list-style: none; padding: 0">
+        {items.map((f) => (
+          <li class="pv-card review">
+            <div class="review__head">
+              <div>
+                <strong class="review__name">{f.name}</strong>
+                <span class="pv-muted pv-small">shown as “{publicName(f.name)}”</span>
+              </div>
+              <Stars value={f.rating} />
+            </div>
+            <p class="review__msg">{f.message}</p>
+            <p class="pv-muted pv-small">
+              {fmtDate(f.created_at)}
+              {f.practice && <> · {dir.practiceName(f.practice)}</>}
+              {f.email && <> · <a href={`mailto:${f.email}`}>{f.email}</a> (private)</>}
+              {f.reviewed_at && <> · {tab === 'approved' ? 'approved' : 'rejected'} by {f.reviewer ?? 'a former member'} on {fmtDate(f.reviewed_at)}</>}
+            </p>
+            <form method="post" class="review__actions">
+              <input type="hidden" name="csrf" value={admin.csrf} />
+              <input type="hidden" name="id" value={f.id} />
+              {tab !== 'approved' && <button class="btn btn--dark btn--sm" name="action" value="approve" type="submit">Approve</button>}
+              {tab !== 'rejected' && <button class="btn btn--outline btn--sm" name="action" value="reject" type="submit">{tab === 'approved' ? 'Remove from site' : 'Reject'}</button>}
+              <button class="link-btn" name="action" value="delete" type="submit" onclick="return confirm('Delete this feedback permanently?')">Delete</button>
+            </form>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</PrivateLayout>

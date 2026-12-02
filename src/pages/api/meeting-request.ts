@@ -2,7 +2,8 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '@/config/site';
 import { createMeetEvent, googleConfigured, GoogleApiError, isSlotFree, sendEmail } from '@/lib/google';
-import { firmEmail, inviteDescription, meetingRules, rateLimited, TIME_ZONE, validateRequest } from '@/lib/meeting';
+import { firmEmail, inviteDescription, meetingRules, TIME_ZONE, validateRequest } from '@/lib/meeting';
+import { clientIp, rateLimited } from '@/lib/http';
 
 /**
  * POST /api/meeting-request
@@ -17,7 +18,8 @@ export const prerender = false;
 
 type Result = { ok: true; when: string; meetLink?: string; dryRun?: boolean } | { ok: false; errors: Record<string, string> };
 
-export const POST: APIRoute = async ({ request, clientAddress, redirect, url }) => {
+export const POST: APIRoute = async (ctx) => {
+  const { request, redirect, url } = ctx;
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
   const respond = (status: number, body: Result) => {
     if (wantsJson) return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -29,8 +31,7 @@ export const POST: APIRoute = async ({ request, clientAddress, redirect, url }) 
   const origin = request.headers.get('origin');
   if (origin && origin !== url.origin) return respond(403, { ok: false, errors: { form: 'The request could not be sent.' } });
 
-  let ip = 'unknown';
-  try { ip = clientAddress; } catch { /* not available in some environments */ }
+  const ip = clientIp(ctx);
   const tooMany = () => respond(429, { ok: false, errors: { form: 'Too many requests. Please try again later or call the office.' } });
   // Loose cap on all attempts (so visitors can correct mistakes) …
   if (rateLimited(`attempt:${ip}`, 30)) return tooMany();

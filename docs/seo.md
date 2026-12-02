@@ -15,7 +15,9 @@ online). The website covers relevance. The steps below cover the rest.
   or in any listing. They are superlatives that Rule 36 forbids, and Google treats
   them as keyword stuffing anyway.
 - Never pay for reviews, offer anything for reviews, or ask clients to post reviews.
-  Do not quote reviews or testimonials on the website.
+- Do not quote reviews, feedback or testimonials on the website or anywhere else:
+  Rule 36 treats them as advertising. Website feedback is kept internal
+  (see docs/client-feedback.md).
 - Do not run paid search ads for the firm.
 - Listings must state facts only: name, address, phone, areas of practice and hours.
 
@@ -61,9 +63,13 @@ marked `noindex`.
 3. **Bing Webmaster Tools.** Import the property from Search Console and submit the same
    sitemap. Bing also supplies results to other search engines.
 4. **Consistent name, address and phone everywhere.** Use the identical name, address and
-   phone number on JustDial, Sulekha, IndiaMART (if used), LinkedIn, the Facebook page,
-   the Instagram bio and any Bar association directory. Fix or remove old listings with
-   a different address or number, because mismatches weaken the map ranking.
+   phone number on the firm's own LinkedIn and social pages and any Bar association
+   directory. **Do not list the firm on JustDial, Sulekha, Quikr, IndiaMART or similar
+   paid "find a lawyer" portals.** In P.N. Vignesh v. Bar Council (Madras High Court,
+   3 July 2024) the court held that such listings amount to soliciting work under Rule 36
+   and directed the Bar Councils to act against advocates using them; the Bar Council of
+   India then told State Bar Councils to take disciplinary action and asked the portals
+   to remove advocates' listings. If old listings exist, ask the portal to remove them.
 5. **Reviews.** Clients may leave reviews on Google on their own. The firm may reply to
    them politely and factually. It must not solicit them, reward them or reproduce them.
 6. **Legitimate links.** Bar association member lists, the Indore Bar directory, law

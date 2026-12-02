@@ -1,0 +1,25 @@
+/* Feedback: star rating input, read-only stars and feedback cards (public page and admin). */
+
+/* ---- Star rating input (no JavaScript; radios in natural order) ---- */
+.stars { display: flex; gap: 2px; border: 0; padding: 0; margin: 0; }
+.stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.stars label { cursor: pointer; padding: 4px; color: var(--c-grey-2); line-height: 0; border-radius: 6px; transition: color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
+.stars svg { width: 30px; height: 30px; display: block; }
+.stars input:checked + label,
+.stars label:has(~ input:checked) { color: var(--c-accent); }
+.stars:hover label { color: var(--c-grey-2); }
+.stars:hover label:hover, .stars:hover label:has(~ label:hover) { color: var(--c-accent); }
+.stars label:hover { transform: translateY(-1px); }
+.stars input:focus-visible + label { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+.rating-field { display: grid; gap: 6px; font-size: var(--fs-base); }
+
+/* ---- Read-only stars ---- */
+.score { color: var(--c-accent); letter-spacing: 2px; white-space: nowrap; }
+.score .off { color: var(--c-grey-2); }
+
+/* ---- Feedback cards ---- */
+.fb-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--space-3); list-style: none; padding: 0; }
+.fb-card { background: var(--c-white); border: 1px solid var(--c-line); border-radius: var(--r-md); padding: var(--space-4); display: grid; gap: var(--space-2); align-content: start; }
+.fb-card__msg { line-height: 1.7; white-space: pre-line; }
+.fb-card__by { font-size: var(--fs-sm); color: var(--c-text-muted); }
+.fb-card__by strong { color: var(--c-text); font-weight: var(--fw-medium); }

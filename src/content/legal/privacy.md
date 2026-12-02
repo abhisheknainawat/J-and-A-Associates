@@ -16,16 +16,17 @@ J and A Associates, Plot No. 27, 5th Floor, Gravity Mall, Mechanic Nagar Extensi
 | --- | --- | --- |
 | You email, call or message us on WhatsApp | Your name, contact details and what you tell us | To reply to you |
 | You request an online meeting | Your name, email, phone (if given), preferred date and time, area and note | To arrange the meeting: a Google Calendar invitation with a Google Meet link is sent to you, and the firm is notified by email |
+| You post feedback on the website | Your name, email (if given), area of your matter (if given), rating and feedback | To review the firm's service. Feedback is not published on the website. Your email address is never shown |
 | You apply for an internship | Name, email, phone, college, year of study, field of interest, message and résumé | To assess your application and contact you about it |
 | You visit the website | Technical data such as IP address and browser type, kept by our hosting provider in server logs | To operate and secure the website |
 
-This website does not use advertising or tracking cookies. [To confirm: whether cookie-less, aggregate visitor statistics are used, and which service provides them.]
+This website does not use advertising or tracking cookies. The only cookie it sets is a strictly necessary sign-in cookie for the firm's own staff on the admin pages; visitors receive no cookies. [To confirm: whether cookie-less, aggregate visitor statistics are used, and which service provides them.]
 
 We do not use your data for marketing, and we do not sell it.
 
 ## Consent
 
-Where we rely on your consent, you can withdraw it at any time by writing to the email address below. Withdrawal does not affect processing that took place before it.
+Where we rely on your consent, you can withdraw it at any time by writing to the email address below. Withdrawal does not affect processing that took place before it. If you withdraw consent for feedback you posted, we delete it.
 
 ## Who we share it with
 
@@ -33,7 +34,7 @@ Only with service providers who help us run the website and communicate with you
 
 ## How long we keep it
 
-[To confirm: retention periods for enquiries, internship applications and server logs.] We delete personal data when it is no longer needed for the purpose for which it was collected, unless the law requires us to keep it longer.
+[To confirm: retention periods for enquiries, internship applications, website feedback and server logs.] We delete personal data when it is no longer needed for the purpose for which it was collected, unless the law requires us to keep it longer.
 
 ## How we protect it
 

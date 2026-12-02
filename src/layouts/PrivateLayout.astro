@@ -1,0 +1,51 @@
+---
+/**
+ * Layout for the admin pages. No dock, footer, disclaimer gate or structured
+ * data, and always noindex.
+ */
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import '@/styles/components.css';
+import '@/styles/private.css';
+import fontLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import { site } from '@/config/site';
+import type { Admin } from '@/lib/feedback/auth';
+
+interface Props { title: string; admin?: Admin | null }
+const { title, admin = null } = Astro.props;
+const fontFace = `@font-face{font-family:'Inter Tight Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${fontLatin}) format('woff2-variations')}`;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title} | {site.name} admin</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style set:html={fontFace}></style>
+  </head>
+  <body class="pv">
+    <header class="pv-bar">
+      <div class="pv-bar__inner">
+        <span class="pv-brand">{site.name}<span class="pv-brand__area">Admin</span></span>
+        {admin && (
+          <nav class="pv-nav" aria-label="Admin">
+            <a href="/feedback" target="_blank" rel="noopener">View feedback page ↗</a>
+            <form method="post" action="/admin/logout">
+              <input type="hidden" name="csrf" value={admin.csrf} />
+              <button type="submit" class="pv-nav__out" title={`Signed in as ${admin.displayName}`}>Sign out</button>
+            </form>
+          </nav>
+        )}
+      </div>
+    </header>
+    <main id="main" class="pv-main">
+      <slot />
+    </main>
+    <footer class="pv-foot">
+      <span>For the firm's authorised members only.</span>
+    </footer>
+  </body>
+</html>

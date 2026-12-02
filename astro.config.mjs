@@ -14,6 +14,6 @@ export default defineConfig({
   adapter: node({ mode: 'standalone' }),
   build: { format: 'file', inlineStylesheets: 'auto' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/api/'), lastmod: new Date() })],
+  integrations: [sitemap({ filter: (page) => !/^\/(api|admin|feedback)(\/|$)/.test(new URL(page).pathname), lastmod: new Date() })],
   devToolbar: { enabled: false },
 });

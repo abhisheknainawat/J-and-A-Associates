@@ -1,0 +1,47 @@
+---
+import PrivateLayout from '@/layouts/PrivateLayout.astro';
+import { checkCredentials, currentAdmin, isSecure, safeNext, startSession } from '@/lib/feedback/auth';
+import { clientIp, rateLimited } from '@/lib/http';
+
+export const prerender = false;
+
+const next = safeNext(Astro.url.searchParams.get('next'));
+if (currentAdmin(Astro.cookies)) return Astro.redirect(next, 303);
+
+let error = '';
+let username = '';
+if (Astro.request.method === 'POST') {
+  const ip = clientIp(Astro);
+  const form = await Astro.request.formData();
+  username = String(form.get('username') ?? '').trim().slice(0, 40);
+  const password = String(form.get('password') ?? '').slice(0, 200);
+  // 10 attempts per 15 minutes, per address and per username.
+  if (rateLimited(`login-ip:${ip}`, 10, 900_000) || rateLimited(`login-user:${username.toLowerCase()}`, 10, 900_000)) {
+    error = 'Too many sign-in attempts. Please wait 15 minutes and try again.';
+    Astro.response.status = 429;
+  } else {
+    const ok = username && password ? checkCredentials(username, password) : null;
+    if (ok) {
+      startSession(Astro.cookies, ok.id, isSecure(Astro.url));
+      return Astro.redirect(next, 303);
+    }
+    error = 'The username or password is not correct.';
+    Astro.response.status = 401;
+  }
+}
+---
+<PrivateLayout title="Sign in">
+  <div class="pv-login pv-stack">
+    <div>
+      <h1 class="pv-h1">Sign in</h1>
+      <p class="pv-lede">Review feedback posted on the website. Access is limited to the firm's authorised members.</p>
+    </div>
+    <form class="pv-card form" method="post">
+      {error && <p class="form__status form__status--error" role="alert">{error}</p>}
+      <label class="field"><span>Username</span><input name="username" autocomplete="username" required value={username} autofocus /></label>
+      <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
+      <button class="btn btn--dark" type="submit">Sign in</button>
+    </form>
+    <p class="pv-muted pv-small">Accounts are created by the site administrator. There is no self sign-up.</p>
+  </div>
+</PrivateLayout>
