@@ -16,9 +16,11 @@ interface Props {
   /** Structured data objects, emitted as JSON-LD */
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  /** Slide the dock away while scrolling down, back on scroll up (reading pages) */
+  dockAutoHide?: boolean;
 }
 
-const { title, description = site.description, jsonLd = [], noindex = false } = Astro.props;
+const { title, description = site.description, jsonLd = [], noindex = false, dockAutoHide = false } = Astro.props;
 
 if (!site.nameConfirmed && !isReview) {
   throw new Error('Production build blocked: the registered firm name is not confirmed (src/config/site.ts → nameConfirmed).');
@@ -84,7 +86,7 @@ const fontFaces = `
       <slot />
     </main>
     <SiteFooter />
-    <Dock />
+    <Dock autoHide={dockAutoHide} />
     <script>
       import '@/scripts/site.js';
     </script>

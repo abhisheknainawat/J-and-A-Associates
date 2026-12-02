@@ -2,6 +2,8 @@
 title: Criminal Matters
 order: 1
 families: [Litigation]
+image: ../../assets/practice/criminal.jpg
+imageAlt: "Bronze statue of Lady Justice holding the scales"
 summary: Bail and anticipatory bail, quashing petitions, defence at trial, and appeals against conviction.
 lede: The firm represents accused persons and complainants at each stage of a criminal case, from bail applications to trial and appeal.
 matters:

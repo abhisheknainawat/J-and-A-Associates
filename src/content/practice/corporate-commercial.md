@@ -2,6 +2,8 @@
 title: Corporate & Commercial
 order: 4
 families: [Litigation, Advisory]
+image: ../../assets/practice/corporate-commercial.jpg
+imageAlt: "Glass office towers seen from below"
 summary: Commercial and contractual disputes; company, firm and LLP formation; labour and corporate compliance; joint ventures.
 lede: The firm acts for businesses in commercial disputes and on the legal work of setting up, running and restructuring an enterprise.
 matters:

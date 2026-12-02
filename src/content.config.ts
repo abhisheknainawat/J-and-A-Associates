@@ -37,10 +37,13 @@ const people = defineCollection({
 
 const practice = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/practice' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     order: z.number(),
     families: z.array(z.enum(['Litigation', 'Advisory'])).min(1),
+    /** Card and banner image (stock photos for now; credits in src/assets/practice/CREDITS.md) */
+    image: image().optional(),
+    imageAlt: z.string().default(''),
     summary: z.string(),
     lede: z.string(),
     matters: z.array(z.object({ title: z.string(), note: z.string() })),

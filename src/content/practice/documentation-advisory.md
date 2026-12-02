@@ -2,6 +2,8 @@
 title: Documentation & Advisory
 order: 5
 families: [Advisory]
+image: ../../assets/practice/documentation-advisory.jpg
+imageAlt: "A fountain pen writing in ink on paper"
 summary: Agreements and MOUs, legal notices, trademark matters, consumer complaints, and pre-mediation counselling.
 lede: The firm drafts and reviews legal documents, issues notices, and advises on matters that do not, or need not yet, reach a court.
 matters:

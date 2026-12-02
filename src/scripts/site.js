@@ -25,6 +25,30 @@
     });
   }
 
+  // ---- Dock auto-hide (practice pages) ---------------------------------
+  // Slides away while reading (scrolling down) and returns on any scroll up,
+  // near the top or bottom of the page, while its menu is open, or when a
+  // keyboard user tabs into it.
+  const dockEl = document.querySelector('.dock[data-autohide]');
+  if (dockEl) {
+    let lastY = window.scrollY;
+    let focusInside = false;
+    const menuOpen = () => dockEl.querySelector('.dock__menu')?.getAttribute('aria-expanded') === 'true';
+    const setHidden = (hide) => dockEl.classList.toggle('is-hidden', hide && !focusInside && !menuOpen());
+    const onScroll = () => {
+      const y = window.scrollY;
+      const nearTop = y < 160;
+      const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
+      if (nearTop || nearBottom) setHidden(false);
+      else if (y > lastY + 6) setHidden(true);
+      else if (y < lastY - 6) setHidden(false);
+      if (Math.abs(y - lastY) > 6) lastY = y;
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    dockEl.addEventListener('focusin', () => { focusInside = true; setHidden(false); });
+    dockEl.addEventListener('focusout', () => { focusInside = false; });
+  }
+
   // ---- Dock: the link for the section in view glows (homepage) ----------
   // Each dock link names its homepage section in data-section. Whichever
   // section crosses the middle of the viewport lights its link; the hero and

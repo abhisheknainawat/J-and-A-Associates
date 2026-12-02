@@ -1,21 +1,41 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 
 interface Props {
   entry: CollectionEntry<'practice'>;
   headingLevel?: 'h2' | 'h3';
 }
 const { entry, headingLevel: H = 'h3' } = Astro.props;
-const n = String(entry.data.order).padStart(2, '0');
+const d = entry.data;
+const n = String(d.order).padStart(2, '0');
 ---
 <a class="card" href={`/practice-areas/${entry.id}`}>
-  <div class="card__media">
-    <div class="card__top">
-      <span class="card__num" aria-hidden="true">{n}</span>
-      <span class="cluster" style="--cluster: 6px">{entry.data.families.map((f) => <span class="tag">{f}</span>)}</span>
+  {d.image ? (
+    <div class="card__media card__media--image" data-reveal="media">
+      <Image
+        class="card__img"
+        src={d.image}
+        alt={d.imageAlt}
+        widths={[480, 720, 960, 1280]}
+        sizes="(max-width: 640px) 100vw, (max-width: 1440px) 50vw, 700px"
+      />
+      <div class="card__top">
+        <span class="card__num" aria-hidden="true">{n}</span>
+        <span class="cluster" style="--cluster: 6px">{d.families.map((f) => <span class="tag">{f}</span>)}</span>
+      </div>
+      <span class="card__rollover" aria-hidden="true"><span class="btn btn--white">View</span></span>
     </div>
-    <p class="card__scope">{entry.data.summary}</p>
-    <span class="card__rollover" aria-hidden="true"><span class="btn btn--white">View</span></span>
-  </div>
-  <div class="card__info"><H class="card__title">{entry.data.title}</H><span class="card__by">Area {n}</span></div>
+  ) : (
+    <div class="card__media">
+      <div class="card__top">
+        <span class="card__num" aria-hidden="true">{n}</span>
+        <span class="cluster" style="--cluster: 6px">{d.families.map((f) => <span class="tag">{f}</span>)}</span>
+      </div>
+      <p class="card__scope">{d.summary}</p>
+      <span class="card__rollover" aria-hidden="true"><span class="btn btn--white">View</span></span>
+    </div>
+  )}
+  <div class="card__info"><H class="card__title">{d.title}</H><span class="card__by">Area {n}</span></div>
+  {d.image && <p class="card__desc">{d.summary}</p>}
 </a>

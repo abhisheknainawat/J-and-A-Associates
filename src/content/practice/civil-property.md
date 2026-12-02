@@ -2,6 +2,8 @@
 title: Civil & Property
 order: 3
 families: [Litigation, Advisory]
+image: ../../assets/practice/civil-property.jpg
+imageAlt: "House keys handed over at a doorway"
 summary: Suits for partition, possession and injunction; succession and probate; title search and property registration.
 lede: The firm handles disputes over land and property in court, and the documentation and registration work that property transactions require.
 matters:

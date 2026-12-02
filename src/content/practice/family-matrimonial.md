@@ -2,6 +2,8 @@
 title: Family & Matrimonial
 order: 2
 families: [Litigation]
+image: ../../assets/practice/family-matrimonial.jpg
+imageAlt: "Two gold wedding bands"
 summary: Divorce, including by mutual consent; maintenance and alimony; child custody; judicial separation and restitution of conjugal rights.
 lede: The firm acts in disputes arising from marriage and family relationships, in court and through settlement.
 matters:

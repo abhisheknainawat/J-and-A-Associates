@@ -10,6 +10,12 @@
 import { nav, site } from '@/config/site';
 import Monogram from './Monogram.astro';
 
+interface Props {
+  /** Hide while scrolling down, reappear on scroll up / at the top / on focus. */
+  autoHide?: boolean;
+}
+const { autoHide = false } = Astro.props;
+
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
 
@@ -22,7 +28,7 @@ const sectionFor: Record<string, string> = {
   '/contact': 'office',
 };
 ---
-<nav class="dock" aria-label="Primary">
+<nav class="dock" aria-label="Primary" data-autohide={autoHide ? '' : undefined}>
   <div class="dock__wrap">
     <div class="dock__panel" id="dock-panel">
       {nav.map((item, i) => (

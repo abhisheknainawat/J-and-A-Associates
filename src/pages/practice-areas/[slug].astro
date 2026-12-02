@@ -9,6 +9,7 @@ import FaqList from '@/components/FaqList.astro';
 import LocalNav from '@/components/LocalNav.astro';
 import Tbc from '@/components/Tbc.astro';
 import { site } from '@/config/site';
+import { Image } from 'astro:assets';
 
 export async function getStaticPaths() {
   const all = (await getCollection('practice')).sort((a, b) => a.data.order - b.data.order);
@@ -26,7 +27,7 @@ const faqs = (await getCollection('faqs', (f) => f.data.practice.some((r) => r.i
 const others = all.filter((p) => p.id !== entry.id).slice(0, 2);
 const n = String(d.order).padStart(2, '0');
 ---
-<BaseLayout title={d.title} description={`${d.title} at ${site.name}, ${site.address.city}: ${d.summary}`}>
+<BaseLayout title={d.title} description={`${d.title} at ${site.name}, ${site.address.city}: ${d.summary}`} dockAutoHide>
   <PageHeader title={d.title} lede={d.lede} crumbs={[{ label: 'Practice areas', href: '/practice-areas' }]}>
     <dl class="meta-row meta-row--center" data-reveal>
       <div><dt>Practice</dt><dd>{d.families.join(' · ')}</dd></div>
@@ -34,6 +35,21 @@ const n = String(d.order).padStart(2, '0');
       <div><dt>Courts</dt><dd>{site.courts?.join(', ') ?? <Tbc what="courts of regular practice" />}</dd></div>
     </dl>
   </PageHeader>
+
+  {d.image && (
+    <div class="inner practice-banner">
+      <div class="panel practice-banner__frame" data-reveal="media">
+        <Image
+          src={d.image}
+          alt={d.imageAlt}
+          widths={[800, 1200, 1600]}
+          sizes="(max-width: 1440px) calc(100vw - 80px), 1360px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  )}
 
   <section class="section inner" style="padding-bottom: 0">
     <div class="grid-12">
