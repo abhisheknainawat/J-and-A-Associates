@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Launch Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a formal, calm brief for a law firm's partners
+   IDEA a matter file's checklist cover sheet, ticked off item by item
+   PICTURE a tally of open items by section, the launch-blocking groups in brass
+   COLOUR the website's own: #f8f8f8 ground, #222 ink, brass #7a5c2e; night #141414
+   TYPE Inter Tight (the website's typeface) throughout, weight for hierarchy
+   LAYOUT title and ask across the top, tally beneath; sections in one column of numbered items */
+:root{color-scheme:light dark;--bg:light-dark(#f8f8f8,#141414);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#222222,#ececec);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e3e3e3,#2e2e2e);--brass:light-dark(#7a5c2e,#c9a56a);--track:light-dark(#ececec,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,16px)}
+header{padding-block:clamp(32px,5vw,64px) 24px}
+.from{color:var(--mute);font-size:14px;margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:0;text-wrap:balance}
+.ask{font-size:18px;max-width:64ch;margin:16px 0 0}
+.ask strong{font-weight:600}
+.tally{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:center}
+.total{font-size:clamp(48px,8vw,72px);font-weight:700;line-height:1;letter-spacing:-.03em}
+.total small{display:block;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:8px;line-height:1.4}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(8.5em,13em) minmax(0,1fr) 2em;gap:12px;align-items:center;font-size:14px;text-decoration:none;color:inherit}
+.bar:hover span:first-child{text-decoration:underline}
+.track{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.fill{display:block;height:100%;border-radius:5px;background:var(--ink);opacity:.55}
+.bar.key .fill{background:var(--brass);opacity:1}
+.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{font-size:13px;color:var(--mute);margin:12px 0 0;display:flex;gap:8px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--brass);display:inline-block}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin-top:8px;border-bottom:1px solid var(--line)}
+.toc a{flex:none;font-size:14px;color:var(--mute);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.toc a:hover{color:var(--ink);border-color:var(--ink)}
+@media(min-width:900px){.toc{position:sticky;top:0;background:var(--bg);z-index:2}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 8px}
+.how div{border-top:2px solid var(--ink);padding-top:10px;font-size:15px}
+.how b{display:block;font-weight:600;margin-bottom:4px}
+section{padding-block:32px 8px}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 4px;font-weight:600}
+.why{color:var(--mute);margin:0 0 14px;max-width:70ch}
+ol.items{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+ol.items li{display:grid;grid-template-columns:28px 3em minmax(0,1fr);gap:10px;padding:14px 18px;border-top:1px solid var(--line);align-items:start}
+ol.items li:first-child{border-top:0}
+ol.items input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brass);cursor:pointer}
+.code{font-size:13px;font-weight:600;color:var(--brass);padding-top:2px;font-variant-numeric:tabular-nums}
+.q{font-weight:500}
+.d{display:block;color:var(--mute);font-size:14.5px;margin-top:2px}
+li.done .q{text-decoration:line-through;color:var(--mute)}
+.key-tag{font-size:12px;font-weight:600;color:var(--brass);border:1px solid var(--brass);border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap}
+.scroll{overflow-x:auto;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.have{color:var(--ink)}
+.need{color:var(--brass);font-weight:500}
+.warn{border-left:3px solid var(--brass);background:var(--card);padding:14px 18px;border-radius:0 10px 10px 0;margin-top:16px;font-size:15px}
+footer{padding-block:40px 56px;color:var(--mute);font-size:14px}
+.btn{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:focus-visible,.toc a:focus-visible,ol.items input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.copyrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.copyrow span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.tally{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+@media(max-width:600px){.bar{grid-template-columns:minmax(7.5em,9.5em) minmax(0,1fr) 1.8em}ol.items li{grid-template-columns:24px 2.6em minmax(0,1fr);padding:12px 14px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .6s ease}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="from">J and A Associates · new website · prepared 4 December 2026</p>
+  <h1>What we need from the firm before the website goes live</h1>
+  <p class="ask">The new website is built and tested. To publish it, we need the answers below. <strong>The four groups in brass block the launch</strong>: the firm's details, the advocates' particulars, legal sign-off and domain access. The rest can follow shortly after.</p>
+
+  <div class="tally" aria-label="Open items by section">
+    <div class="total"><span id="total">0</span><small>items to confirm or send, in <span id="secs">0</span> sections</small></div>
+    <div>
+      <div class="bars" id="bars"></div>
+      <p class="legend"><i></i> Needed before launch</p>
+    </div>
+  </div>
+
+  <div class="how">
+    <div><b>How to reply</b>Answer by email or WhatsApp, quoting the item code (for example "B3: 2015").</div>
+    <div><b>Photos and files</b>Send the original files, not screenshots or WhatsApp-compressed images.</div>
+    <div><b>Passwords</b>Never write passwords in a message. Add us as a user, or share access on a call.</div>
+  </div>
+</header>
+
+<nav class="wrap toc" id="toc" aria-label="Sections"></nav>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">
+  <div class="copyrow">
+    <button class="btn" id="copy" type="button">Copy the checklist as text</button>
+    <span id="copied" role="status">Paste it into an email or WhatsApp and fill in the answers.</span>
+  </div>
+  <p style="margin-top:20px">Ticks on this page are saved only in your own browser. Bar Council of India Rule 36 limits what an advocates' website may say, so the site shows only factual particulars. Please make sure every detail you send is accurate.</p>
+</footer>
+
+<script>
+{
+const sections = [
+  { id: 'firm', title: 'The firm', key: true, why: 'Shown on every page and in Google search results.', items: [
+    ['Registered name of the firm, spelt exactly', 'The current site says "J and A Associates"; an earlier brief said "Janda & Associates". Which is correct?', true],
+    ['Year the firm was established', ''],
+    ['Office days and hours', 'For example, Monday to Saturday, 10:00 am to 6:00 pm.', true],
+    ['How clients should arrange to meet', 'By appointment only, or walk-ins accepted?'],
+    ['Courts where the firm regularly practises', 'For example District Court Indore, High Court of Madhya Pradesh (Indore Bench).', true],
+    ['Languages the advocates work in', 'For example Hindi and English. This answers a question on the FAQ page.'],
+    ['Directions and landmarks to the office', 'Anything that helps a first-time visitor find the 5th floor of Gravity Mall.'],
+    ['Confirm the four social media pages', 'LinkedIn, Instagram, YouTube and Facebook links taken from the old site. Are they current?'],
+  ]},
+  { id: 'advocates', title: 'Advocates', key: true, why: 'The Bar Council allows a website to show these particulars, and only these. Please fill in the table for each advocate.', items: [
+    ['Particulars for each advocate in the table below', 'State Bar Council and year of enrolment, current roll, Bar Association, qualifications, courts and areas of practice.', true],
+    ['Confirm designations', 'Jayesh Dohriya as Founder and Akhil Singh Thakur as Co-founder are not yet confirmed.', true],
+    ['A recent professional portrait of each advocate', 'The current photos come from the old website and are low resolution. Plain background, shoulders up.'],
+    ['Anyone to add or remove', 'Other advocates or associates who should appear on the People page.'],
+  ], table: true },
+  { id: 'practice', title: 'Practice areas', key: false, why: 'Bar Council Rule 47 says advocates may not carry on a business, so some services need a partner\'s decision.', items: [
+    ['Keep or drop these five services', 'MSME/Udyam registration, GST registration, business licences (factory, Gumasta), e-stamp and registry, trade licence. They may look like business services rather than legal practice.'],
+    ['Partner review of the "how it proceeds" text', 'Each of the five practice pages has a short description of the procedure. A partner should read and approve it.'],
+    ['Which advocates handle each practice area', 'So each practice page can link to the right people.'],
+  ]},
+  { id: 'legal', title: 'Legal pages and privacy', key: true, why: 'Required by the Bar Council and the Digital Personal Data Protection Act, 2023.', items: [
+    ['Partner approval of the Disclaimer, Privacy Notice and Terms of Use', 'Drafts are on the website. Please read and approve or send changes.', true],
+    ['How long the firm keeps enquiries, internship applications, feedback and server logs', 'For example, enquiries 1 year, applications 6 months.'],
+    ['Name of the person who handles privacy requests, and the response time', 'For example, "Akhil Singh Thakur, within 15 days".', true],
+    ['How internship applications from under-18s are handled', 'Most firms only accept applicants aged 18 or over.'],
+    ['Courts with jurisdiction over the Terms of Use', 'Usually the courts at Indore.'],
+    ['Whether to use simple visitor statistics', 'A cookie-free counter of page visits. Optional.'],
+  ]},
+  { id: 'features', title: 'Online meetings, internships and feedback', key: false, why: 'These features are built and working in test mode.', items: [
+    ['Approve the online meeting booking', 'Visitors pick a date and time and receive a Google Meet invitation. The office gets the same details by email.'],
+    ['Days and hours for online meetings, and meeting length', 'Currently set as a placeholder: Monday to Saturday, 10:00 am to 6:00 pm, 30 minutes.'],
+    ['The firm\'s Google account for meetings', 'The account whose calendar holds the meetings. A partner signs in once to connect it; we never see the password.'],
+    ['Email address that receives meeting and feedback notices', 'For example info@jandaassociates.in.'],
+    ['Internship duration and eligibility', 'For example, 4 weeks minimum, 3rd year LLB and above.'],
+    ['Who should have access to review website feedback', 'Each person gets their own login. Feedback stays private and is not published, because of Rule 36.'],
+  ]},
+  { id: 'domain', title: 'Domain, email and hosting', key: true, why: 'jandaassociates.in must point to the new website without interrupting the firm\'s email.', items: [
+    ['Where the domain is registered, and in whose name', 'For example GoDaddy, Hostinger or BigRock. It should be registered in the firm\'s name.', true],
+    ['Domain expiry date, and whether auto-renew is on', 'An expired domain takes the website and email offline.'],
+    ['Access to manage the domain\'s DNS', 'Add us as a user or delegate on the registrar account, or share access on a call.', true],
+    ['Where the current website is hosted, and when that plan ends', 'So the old hosting is not paid for twice, and nothing is switched off early.'],
+    ['Who provides email for info@jandaassociates.in', 'Google Workspace, Zoho, or the hosting company. Its mail settings must be kept exactly as they are during the switch.', true],
+    ['Approve the new hosting', 'The site needs a small server that runs Node.js with permanent storage, for online meetings and feedback. We will send options and monthly costs.'],
+    ['Approve the launch date', 'Old page addresses will redirect to the new pages, so existing links and search results keep working.'],
+  ]},
+  { id: 'listings', title: 'Online listings', key: false, why: 'In July 2024 the Madras High Court held that lawyer listings on paid portals amount to soliciting work, and the Bar Council of India asked State Bar Councils to act.', items: [
+    ['Remove any listings on JustDial, Sulekha, Quikr or similar portals', 'If the firm or any advocate is listed, ask the portal to take the listing down.'],
+    ['Agree to a Google Business Profile', 'A factual map listing (name, address, phone, hours) that helps people find the office on Google Maps. No reviews will be requested or shown.'],
+  ]},
+];
+
+const advocates = [
+  { name: 'Jayesh Dohriya', role: 'Founder (to confirm)', have: { Qualifications: 'BA LLB' } },
+  { name: 'Akhil Singh Thakur', role: 'Co-founder (to confirm)', have: {} },
+  { name: 'Abhishek Parashar', role: 'Advocate', have: { Courts: 'High Court of MP (bench to confirm)', 'Areas of practice': 'Corporate law (full list to confirm)' } },
+];
+const cols = ['State Bar Council and year', 'Current roll', 'Bar Association', 'Qualifications', 'Courts', 'Areas of practice'];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const letters = 'ABCDEFGHIJ';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('ja-checklist') || '{}'); } catch (e) { saved = {}; }
+
+const total = sections.reduce((n, s) => n + s.items.length, 0);
+const max = Math.max(...sections.map((s) => s.items.length));
+document.getElementById('total').textContent = total;
+document.getElementById('secs').textContent = sections.length;
+
+document.getElementById('bars').innerHTML = sections.map((s) =>
+  `<a class="bar${s.key ? ' key' : ''}" href="#${s.id}"><span>${esc(s.title)}</span><span class="track"><span class="fill" style="width:${(s.items.length / max) * 100}%"></span></span><span class="n">${s.items.length}</span></a>`).join('');
+
+document.getElementById('toc').innerHTML = sections.map((s, i) => `<a href="#${s.id}">${letters[i]} · ${esc(s.title)}</a>`).join('');
+
+const table = () => `<div class="scroll"><table class="stack"><thead><tr><th>Advocate</th>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${
+  advocates.map((a) => `<tr><td data-l="Advocate"><b style="font-weight:600">${esc(a.name)}</b><br><span style="color:var(--mute)">${esc(a.role)}</span></td>${
+    cols.map((c) => a.have[c] ? `<td data-l="${esc(c)}" class="have">${esc(a.have[c])}</td>` : `<td data-l="${esc(c)}" class="need">Needed</td>`).join('')}</tr>`).join('')
+}</tbody></table></div>`;
+
+document.getElementById('main').innerHTML = sections.map((s, i) => `
+  <section id="${s.id}" aria-labelledby="h-${s.id}">
+    <h2 id="h-${s.id}">${letters[i]}. ${esc(s.title)}${s.key ? '<span class="key-tag">Before launch</span>' : ''}</h2>
+    <p class="why">${esc(s.why)}</p>
+    <ol class="items">${s.items.map(([q, d, urgent], j) => {
+      const code = `${letters[i]}${j + 1}`;
+      const on = saved[code] ? ' checked' : '';
+      return `<li class="${on ? 'done' : ''}"><input type="checkbox" id="c-${code}" data-code="${code}"${on} aria-label="Done: ${esc(q)}"><span class="code">${code}</span><label for="c-${code}"><span class="q">${esc(q)}</span>${d ? `<span class="d">${esc(d)}</span>` : ''}</label></li>`;
+    }).join('')}</ol>
+    ${s.table ? table() : ''}
+    ${s.id === 'domain' ? '<p class="warn">Please do not change the domain or email settings yourselves during the switch. We will make the change at an agreed time, and email keeps working throughout.</p>' : ''}
+  </section>`).join('');
+
+document.getElementById('main').addEventListener('change', (e) => {
+  const box = e.target.closest('input[data-code]');
+  if (!box) return;
+  saved[box.dataset.code] = box.checked;
+  box.closest('li').classList.toggle('done', box.checked);
+  try { localStorage.setItem('ja-checklist', JSON.stringify(saved)); } catch (err) { /* private mode */ }
+});
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const lines = ['J and A Associates — website launch checklist', ''];
+  sections.forEach((s, i) => {
+    lines.push(`${letters[i]}. ${s.title}${s.key ? ' (before launch)' : ''}`);
+    s.items.forEach(([q], j) => lines.push(`${letters[i]}${j + 1}. ${q}: `));
+    if (s.table) advocates.forEach((a) => lines.push(`   ${a.name}: ${cols.join(' / ')}: `));
+    lines.push('');
+  });
+  const status = document.getElementById('copied');
+  try { await navigator.clipboard.writeText(lines.join('\n')); status.textContent = 'Copied. Paste it into an email or WhatsApp.'; }
+  catch (err) { status.textContent = 'Copying is blocked here. Select the page text and copy it instead.'; }
+});
+}
+</script>
+</body>
+</html>
