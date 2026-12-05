@@ -4,12 +4,12 @@ import { csrfOk, currentAdmin, endSession } from '@/lib/feedback/auth';
 export const prerender = false;
 
 export const POST: APIRoute = async ({ cookies, request, redirect }) => {
-  const admin = currentAdmin(cookies);
+  const admin = await currentAdmin(cookies);
   if (admin) {
     const form = await request.formData();
     if (!csrfOk(form, admin)) return new Response('Forbidden', { status: 403 });
   }
-  endSession(cookies);
+  await endSession(cookies);
   return redirect('/admin/login', 303);
 };
 

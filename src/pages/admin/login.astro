@@ -6,7 +6,7 @@ import { clientIp, rateLimited } from '@/lib/http';
 export const prerender = false;
 
 const next = safeNext(Astro.url.searchParams.get('next'));
-if (currentAdmin(Astro.cookies)) return Astro.redirect(next, 303);
+if (await currentAdmin(Astro.cookies)) return Astro.redirect(next, 303);
 
 let error = '';
 let username = '';
@@ -20,9 +20,9 @@ if (Astro.request.method === 'POST') {
     error = 'Too many sign-in attempts. Please wait 15 minutes and try again.';
     Astro.response.status = 429;
   } else {
-    const ok = username && password ? checkCredentials(username, password) : null;
+    const ok = username && password ? await checkCredentials(username, password) : null;
     if (ok) {
-      startSession(Astro.cookies, ok.id, isSecure(Astro.url));
+      await startSession(Astro.cookies, ok.id, isSecure(Astro.url));
       return Astro.redirect(next, 303);
     }
     error = 'The username or password is not correct.';

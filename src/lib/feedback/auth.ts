@@ -33,37 +33,35 @@ export function verifyPassword(password: string, stored: string): boolean {
 // Used when the username does not exist, so a failed login takes the same time.
 const DUMMY_HASH = 'scrypt$32768$8$1$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 
-export function checkCredentials(username: string, password: string): { id: number } | null {
-  const row = db().prepare('SELECT id, password_hash FROM admins WHERE username = ? AND disabled = 0').get(username.trim()) as
-    | { id: number; password_hash: string } | undefined;
+export async function checkCredentials(username: string, password: string): Promise<{ id: number } | null> {
+  const row = await (await db()).get<{ id: number; password_hash: string }>('SELECT id, password_hash FROM admins WHERE username = ? AND disabled = 0', [username.trim()]);
   const ok = verifyPassword(password, row?.password_hash ?? DUMMY_HASH);
   return row && ok ? { id: row.id } : null;
 }
 
-export function startSession(cookies: AstroCookies, adminId: number, secure: boolean): void {
+export async function startSession(cookies: AstroCookies, adminId: number, secure: boolean): Promise<void> {
   const now = Date.now();
   const id = randomToken();
-  const conn = db();
-  conn.prepare('DELETE FROM sessions WHERE expires_at < ?').run(now);
-  conn.prepare('INSERT INTO sessions (id_hash, admin_id, csrf, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
-    .run(sha256(id), adminId, randomToken(24), now, now + SESSION_MS);
+  const conn = await db();
+  await conn.run('DELETE FROM sessions WHERE expires_at < ?', [now]);
+  await conn.run('INSERT INTO sessions (id_hash, admin_id, csrf, created_at, expires_at) VALUES (?, ?, ?, ?, ?)',
+    [sha256(id), adminId, randomToken(24), now, now + SESSION_MS]);
   cookies.set(SESSION_COOKIE, id, { path: '/admin', httpOnly: true, sameSite: 'strict', secure, maxAge: SESSION_MS / 1000 });
 }
 
-export function currentAdmin(cookies: AstroCookies): Admin | null {
+export async function currentAdmin(cookies: AstroCookies): Promise<Admin | null> {
   const id = cookies.get(SESSION_COOKIE)?.value;
   if (!id) return null;
-  const row = db().prepare(`
+  const row = await (await db()).get<{ id: number; username: string; display_name: string; csrf: string }>(`
     SELECT a.id, a.username, a.display_name, s.csrf
     FROM sessions s JOIN admins a ON a.id = s.admin_id
-    WHERE s.id_hash = ? AND s.expires_at > ? AND a.disabled = 0`).get(sha256(id), Date.now()) as
-    | { id: number; username: string; display_name: string; csrf: string } | undefined;
+    WHERE s.id_hash = ? AND s.expires_at > ? AND a.disabled = 0`, [sha256(id), Date.now()]);
   return row ? { id: row.id, username: row.username, displayName: row.display_name, csrf: row.csrf } : null;
 }
 
-export function endSession(cookies: AstroCookies): void {
+export async function endSession(cookies: AstroCookies): Promise<void> {
   const id = cookies.get(SESSION_COOKIE)?.value;
-  if (id) db().prepare('DELETE FROM sessions WHERE id_hash = ?').run(sha256(id));
+  if (id) await (await db()).run('DELETE FROM sessions WHERE id_hash = ?', [sha256(id)]);
   cookies.delete(SESSION_COOKIE, { path: '/admin' });
 }
 

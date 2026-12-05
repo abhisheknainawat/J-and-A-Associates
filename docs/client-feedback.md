@@ -60,11 +60,23 @@ Passwords must be 12+ characters and are stored as scrypt hashes.
 
 ## Data and hosting
 
-- Submissions are stored in one SQLite file (`FEEDBACK_DB_PATH`, default
-  `data/feedback.sqlite`) using Node's built-in `node:sqlite` (Node 22.13 or later). It is
-  git-ignored.
-- The host must run the Node server with a **persistent disk** (a VPS, or a Node host
-  with a volume). Static or serverless hosting alone would lose the file.
+Submissions, admin accounts and sessions are kept in one of two places:
+
+- **Turso** (hosted, SQLite-compatible), when `TURSO_DATABASE_URL` and
+  `TURSO_AUTH_TOKEN` are set. Use this on **Vercel** or any serverless host, which keep no
+  files between requests.
+  1. Create a free database at turso.tech (or add Turso from the Vercel Marketplace,
+     which fills in both variables). Pick the region nearest India.
+  2. In Vercel → Project → Settings → Environment Variables, add `TURSO_DATABASE_URL`
+     and `TURSO_AUTH_TOKEN`, then redeploy. The tables are created on first use.
+  3. Create admin accounts from your computer, with the same two values in `.env`:
+     `npm run feedback:admin -- add <username> "<Display name>"`.
+  Turso stores visitors' names and emails for the firm, so the Privacy Notice must name
+  it as a service provider before launch.
+- **A local SQLite file** otherwise (`FEEDBACK_DB_PATH`, default `data/feedback.sqlite`,
+  git-ignored), using Node's built-in `node:sqlite`. The Node server then needs a
+  **persistent disk** (a VPS, or a Node host with a volume). On Vercel without Turso the
+  file goes to `/tmp` and is lost within hours.
 - Serve over HTTPS on jandaassociates.in (or a host added with `ALLOWED_HOSTS` at build
   time; see the README). On any other host the form and the admin sign-in are refused as
   cross-site. Back up the file privately. Mention website feedback in the Privacy
@@ -74,7 +86,9 @@ Passwords must be 12+ characters and are stored as scrypt hashes.
 
 | Variable | Purpose |
 | --- | --- |
-| `FEEDBACK_DB_PATH` | Location of the SQLite file |
+| `FEEDBACK_DB_PATH` | Location of the SQLite file (when Turso is not set) |
+| `TURSO_DATABASE_URL` | Hosted Turso database, e.g. `libsql://name-org.turso.io` |
+| `TURSO_AUTH_TOKEN` | Turso access token (secret) |
 | `FEEDBACK_SHOW_PUBLIC` | `true` shows approved feedback (off by default; needs partner sign-off) |
 | `FEEDBACK_EMAIL_ENABLED` | `true` emails a notice when new feedback arrives |
 | `FEEDBACK_NOTIFY_EMAIL` | Address that receives the notice |
@@ -82,5 +96,6 @@ Passwords must be 12+ characters and are stored as scrypt hashes.
 ## Before launch
 
 - [ ] Privacy Notice covers website feedback
-- [ ] Host with persistent storage chosen; HTTPS on
+- [ ] Storage chosen: Turso (Vercel) or a host with a persistent disk; HTTPS on
+- [ ] If Turso: named in the Privacy Notice as a service provider
 - [ ] Admin accounts created; the local `demo` account disabled

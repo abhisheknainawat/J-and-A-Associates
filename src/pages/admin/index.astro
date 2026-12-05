@@ -12,7 +12,7 @@ import { STATUSES, counts, fmtDate, isStatus, listByStatus, publicName, remove, 
 
 export const prerender = false;
 
-const admin = currentAdmin(Astro.cookies);
+const admin = await currentAdmin(Astro.cookies);
 if (!admin) return Astro.redirect(`/admin/login?next=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`, 303);
 
 const tabParam = Astro.url.searchParams.get('tab');
@@ -24,16 +24,16 @@ if (Astro.request.method === 'POST') {
   const id = Number(form.get('id'));
   const action = String(form.get('action'));
   if (Number.isInteger(id)) {
-    if (action === 'approve') setStatus(id, 'approved', admin.id);
-    else if (action === 'reject') setStatus(id, 'rejected', admin.id);
-    else if (action === 'delete') remove(id);
+    if (action === 'approve') await setStatus(id, 'approved', admin.id);
+    else if (action === 'reject') await setStatus(id, 'rejected', admin.id);
+    else if (action === 'delete') await remove(id);
   }
   return Astro.redirect(`/admin?tab=${tab}`, 303);
 }
 
 const dir = await directory();
-const n = counts();
-const items = listByStatus(tab);
+const n = await counts();
+const items = await listByStatus(tab);
 const live = showPublic();
 ---
 <PrivateLayout title="Feedback" admin={admin}>

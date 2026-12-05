@@ -56,37 +56,36 @@ export function validate(form: FormData, practiceIds: string[]):
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value: { name, email, practice, rating, message } };
 }
 
-export function addSubmission(v: { name: string; email: string | null; practice: string | null; rating: number; message: string }): number {
-  const res = db().prepare('INSERT INTO submissions (name, email, practice, rating, message, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-    .run(v.name, v.email, v.practice, v.rating, v.message, Date.now());
-  return Number(res.lastInsertRowid);
+export async function addSubmission(v: { name: string; email: string | null; practice: string | null; rating: number; message: string }): Promise<number> {
+  const res = await (await db()).run('INSERT INTO submissions (name, email, practice, rating, message, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+    [v.name, v.email, v.practice, v.rating, v.message, Date.now()]);
+  return res.lastInsertRowid;
 }
 
-export function listByStatus(status: Status): Submission[] {
-  return db().prepare(`
+export async function listByStatus(status: Status): Promise<Submission[]> {
+  return (await db()).all<Submission>(`
     SELECT s.*, a.display_name AS reviewer FROM submissions s LEFT JOIN admins a ON a.id = s.reviewed_by
-    WHERE s.status = ? ORDER BY ${status === 'pending' ? 's.created_at ASC' : 'COALESCE(s.reviewed_at, s.created_at) DESC'} LIMIT 300`)
-    .all(status) as unknown as Submission[];
+    WHERE s.status = ? ORDER BY ${status === 'pending' ? 's.created_at ASC' : 'COALESCE(s.reviewed_at, s.created_at) DESC'} LIMIT 300`, [status]);
 }
 
-export function counts(): Record<Status, number> {
+export async function counts(): Promise<Record<Status, number>> {
   const out: Record<Status, number> = { pending: 0, approved: 0, rejected: 0 };
-  for (const r of db().prepare('SELECT status, COUNT(*) AS n FROM submissions GROUP BY status').all() as { status: Status; n: number }[]) out[r.status] = r.n;
+  for (const r of await (await db()).all<{ status: Status; n: number }>('SELECT status, COUNT(*) AS n FROM submissions GROUP BY status')) out[r.status] = Number(r.n);
   return out;
 }
 
-export function setStatus(id: number, status: Status, adminId: number): boolean {
-  return db().prepare('UPDATE submissions SET status = ?, reviewed_at = ?, reviewed_by = ? WHERE id = ?').run(status, Date.now(), adminId, id).changes > 0;
+export async function setStatus(id: number, status: Status, adminId: number): Promise<boolean> {
+  return (await (await db()).run('UPDATE submissions SET status = ?, reviewed_at = ?, reviewed_by = ? WHERE id = ?', [status, Date.now(), adminId, id])).changes > 0;
 }
 
-export function remove(id: number): boolean {
-  return db().prepare('DELETE FROM submissions WHERE id = ?').run(id).changes > 0;
+export async function remove(id: number): Promise<boolean> {
+  return (await (await db()).run('DELETE FROM submissions WHERE id = ?', [id])).changes > 0;
 }
 
 /** Approved feedback for the public page (empty while public display is off). */
-export function publicFeedback(): { id: number; name: string; practice: string | null; rating: number; message: string; created_at: number }[] {
+export async function publicFeedback(): Promise<{ id: number; name: string; practice: string | null; rating: number; message: string; created_at: number }[]> {
   if (!showPublic()) return [];
-  const rows = db().prepare("SELECT id, name, practice, rating, message, created_at FROM submissions WHERE status = 'approved' ORDER BY reviewed_at DESC LIMIT 60").all() as unknown as Submission[];
+  const rows = await (await db()).all<Submission>("SELECT id, name, practice, rating, message, created_at FROM submissions WHERE status = 'approved' ORDER BY reviewed_at DESC LIMIT 60");
   return rows.map((r) => ({ id: r.id, name: publicName(r.name), practice: r.practice, rating: r.rating, message: r.message, created_at: r.created_at }));
 }
 

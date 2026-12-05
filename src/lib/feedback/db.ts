@@ -1,20 +1,28 @@
 /**
- * Feedback store: a single SQLite file (Node's built-in `node:sqlite`, no extra
- * dependency). Server-side only.
+ * Feedback store. Server-side only. Two backends behind one async interface:
  *
- * The file lives outside the web root (default ./data/feedback.sqlite, set
- * FEEDBACK_DB_PATH to move it). It holds visitors' names and emails: keep it out
- * of git, back it up privately, and restrict file permissions on the server.
+ * - Turso (hosted libSQL, SQLite-compatible) when TURSO_DATABASE_URL is set.
+ *   Needed on Vercel and other serverless hosts, which have no lasting disk.
+ *   Uses the HTTP client, so there is no native add-on to bundle.
+ * - Otherwise a local SQLite file via Node's built-in `node:sqlite`
+ *   (default ./data/feedback.sqlite, set FEEDBACK_DB_PATH to move it).
+ *
+ * Either way the data includes visitors' names and emails: keep the file out of
+ * git and the Turso token secret, and back the data up privately.
  */
 import '@/lib/env';
-import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-const SCHEMA = `
-PRAGMA journal_mode = WAL;
-PRAGMA foreign_keys = ON;
+type Arg = string | number | null;
+export interface RunResult { changes: number; lastInsertRowid: number }
+export interface Db {
+  all<T>(sql: string, args?: Arg[]): Promise<T[]>;
+  get<T>(sql: string, args?: Arg[]): Promise<T | undefined>;
+  run(sql: string, args?: Arg[]): Promise<RunResult>;
+}
 
+const SCHEMA = `
 CREATE TABLE IF NOT EXISTS admins (
   id            INTEGER PRIMARY KEY,
   username      TEXT    NOT NULL UNIQUE COLLATE NOCASE,
@@ -50,14 +58,30 @@ CREATE INDEX IF NOT EXISTS submissions_status_idx ON submissions(status, created
 `;
 
 /**
- * One-off upgrades, tracked with SQLite's user_version so each runs once.
- * 1: drop the tables of the first (invitation-only) design, which never held real data.
+ * One-off upgrades for local files, tracked with SQLite's user_version so each
+ * runs once. 1: drop the tables of the first (invitation-only) design, which
+ * never held real data. A Turso database starts fresh and needs none of these.
  */
 const MIGRATIONS: string[] = [
   'DROP TABLE IF EXISTS feedback_events; DROP TABLE IF EXISTS feedback; DROP TABLE IF EXISTS requests;',
 ];
 
-function migrate(conn: DatabaseSync): void {
+export const usingTurso = () => !!process.env.TURSO_DATABASE_URL;
+
+export function dbPath(): string {
+  // On Vercel without Turso, /tmp is the only writable path. It is wiped
+  // whenever an instance is recycled, so it is only good for a quick preview.
+  const fallback = process.env.VERCEL ? '/tmp/feedback.sqlite' : 'data/feedback.sqlite';
+  return resolve(process.cwd(), process.env.FEEDBACK_DB_PATH || fallback);
+}
+
+async function openLocal(): Promise<Db> {
+  const { DatabaseSync } = await import('node:sqlite');
+  const file = dbPath();
+  mkdirSync(dirname(file), { recursive: true });
+  const conn = new DatabaseSync(file);
+  conn.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+  conn.exec(SCHEMA);
   const { user_version: version } = conn.prepare('PRAGMA user_version').get() as { user_version: number };
   for (let v = version; v < MIGRATIONS.length; v++) {
     conn.exec('BEGIN');
@@ -70,25 +94,43 @@ function migrate(conn: DatabaseSync): void {
       throw e;
     }
   }
+  return {
+    async all<T>(sql: string, args: Arg[] = []) { return conn.prepare(sql).all(...args) as T[]; },
+    async get<T>(sql: string, args: Arg[] = []) { return conn.prepare(sql).get(...args) as T | undefined; },
+    async run(sql: string, args: Arg[] = []) {
+      const r = conn.prepare(sql).run(...args);
+      return { changes: Number(r.changes), lastInsertRowid: Number(r.lastInsertRowid) };
+    },
+  };
 }
 
-export function dbPath(): string {
-  // Vercel functions can only write to /tmp, which is wiped whenever an instance
-  // is recycled: fine for a preview, not for keeping real feedback.
-  const fallback = process.env.VERCEL ? '/tmp/feedback.sqlite' : 'data/feedback.sqlite';
-  return resolve(process.cwd(), process.env.FEEDBACK_DB_PATH || fallback);
+async function openTurso(): Promise<Db> {
+  const { createClient } = await import('@libsql/client/web');
+  const client = createClient({ url: process.env.TURSO_DATABASE_URL!, authToken: process.env.TURSO_AUTH_TOKEN });
+  await client.executeMultiple(SCHEMA);
+  const rows = async <T>(sql: string, args: Arg[]) => {
+    const rs = await client.execute({ sql, args });
+    return rs.rows.map((row) => Object.fromEntries(rs.columns.map((c, i) => [c, row[i]]))) as T[];
+  };
+  return {
+    all: (sql, args = []) => rows(sql, args),
+    async get<T>(sql: string, args: Arg[] = []) { return (await rows<T>(sql, args))[0]; },
+    async run(sql: string, args: Arg[] = []) {
+      const rs = await client.execute({ sql, args });
+      return { changes: rs.rowsAffected, lastInsertRowid: Number(rs.lastInsertRowid ?? 0) };
+    },
+  };
 }
 
-const g = globalThis as { __jaFeedbackDb?: DatabaseSync };
+const g = globalThis as { __jaFeedbackDb?: Promise<Db> };
 
-export function db(): DatabaseSync {
+/** The shared connection, opened (and the schema applied) on first use. */
+export function db(): Promise<Db> {
   if (!g.__jaFeedbackDb) {
-    const file = dbPath();
-    mkdirSync(dirname(file), { recursive: true });
-    const conn = new DatabaseSync(file);
-    conn.exec(SCHEMA);
-    migrate(conn);
-    g.__jaFeedbackDb = conn;
+    g.__jaFeedbackDb = (usingTurso() ? openTurso() : openLocal()).catch((e) => {
+      g.__jaFeedbackDb = undefined; // let the next request retry
+      throw e;
+    });
   }
   return g.__jaFeedbackDb;
 }
