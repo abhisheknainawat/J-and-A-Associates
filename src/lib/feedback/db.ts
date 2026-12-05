@@ -127,6 +127,10 @@ const g = globalThis as { __jaFeedbackDb?: Promise<Db> };
 /** The shared connection, opened (and the schema applied) on first use. */
 export function db(): Promise<Db> {
   if (!g.__jaFeedbackDb) {
+    // One line per server instance, so the hosting logs show which store is in use.
+    if (usingTurso()) console.info('[feedback] storage: Turso');
+    else if (process.env.VERCEL) console.warn(`[feedback] storage: ${dbPath()} — TURSO_DATABASE_URL is not set, so feedback and admin accounts will be lost. Add the Turso variables and redeploy.`);
+    else console.info(`[feedback] storage: ${dbPath()}`);
     g.__jaFeedbackDb = (usingTurso() ? openTurso() : openLocal()).catch((e) => {
       g.__jaFeedbackDb = undefined; // let the next request retry
       throw e;

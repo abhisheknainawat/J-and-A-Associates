@@ -82,7 +82,7 @@ const live = showPublic();
               <input type="hidden" name="csrf" value={admin.csrf} />
               <input type="hidden" name="id" value={f.id} />
               {tab !== 'approved' && <button class="btn btn--dark btn--sm" name="action" value="approve" type="submit">Approve</button>}
-              {tab !== 'rejected' && <button class="btn btn--outline btn--sm" name="action" value="reject" type="submit">{tab === 'approved' ? 'Remove from site' : 'Reject'}</button>}
+              {tab !== 'rejected' && <button class="btn btn--outline btn--sm" name="action" value="reject" type="submit">{tab === 'approved' && live ? 'Remove from site' : 'Reject'}</button>}
               <button class="link-btn" name="action" value="delete" type="submit" onclick="return confirm('Delete this feedback permanently?')">Delete</button>
             </form>
           </li>
