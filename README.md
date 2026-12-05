@@ -45,7 +45,11 @@ Portraits: put the image in `src/assets/people/` and set `portrait: ../../assets
 
 ## Deployment
 
-Not deployed. The `dist/` folder is plain static files for any static host. `public/_redirects` uses the format Netlify and Cloudflare Pages read. Production deployment waits for partner approval.
+Not deployed. Production deployment waits for partner approval.
+
+- Online meetings and feedback need the Node server: `node dist/server/entry.mjs` (set `PORT` and `HOST`), behind HTTPS, with a persistent disk for the feedback database.
+- The server trusts only the hosts in `security.allowedDomains` (`astro.config.mjs`): jandaassociates.in and www. For a staging host, build with `ALLOWED_HOSTS=staging.example.com`. A host not on the list gets every form POST refused as cross-site.
+- Old-URL redirects live in `public/_redirects`. Netlify and Cloudflare Pages read that file directly; on the Node server the catch-all route `src/pages/[...path].astro` applies the same list.
 
 ## Docs
 

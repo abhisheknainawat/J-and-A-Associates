@@ -1,0 +1,17 @@
+---
+/** The "page not found" page body, shared by 404.astro and the catch-all route. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { nav } from '@/config/site';
+---
+<BaseLayout title="Page not found" noindex>
+  <section class="page-header inner" aria-labelledby="page-title">
+    <p class="text-default">Error 404</p>
+    <h1 class="heading-1" id="page-title" style="margin-top: var(--space-3)">Not found</h1>
+    <p class="text-lg">The page you were looking for is not on this website. It may have moved when the site was rebuilt.</p>
+    <div class="cluster" style="justify-content: center; margin-top: var(--space-4)">
+      <a class="btn btn--dark" href="/">Home</a>
+      {nav.map((n) => <a class="btn btn--outline" href={n.href}>{n.label}</a>)}
+      <a class="btn btn--outline" href="/contact">Contact</a>
+    </div>
+  </section>
+</BaseLayout>

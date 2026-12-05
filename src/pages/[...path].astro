@@ -1,0 +1,19 @@
+---
+/**
+ * Catch-all for URLs that match no page or file: applies the old WordPress
+ * redirects in public/_redirects, otherwise shows the 404 page.
+ *
+ * Static hosts (Netlify, Cloudflare Pages) read public/_redirects themselves.
+ * The Node server does not, and serves its prebuilt 404 page without running
+ * middleware, so the redirects are applied here. One list serves both hosts.
+ */
+import NotFound from '@/components/NotFound.astro';
+import { findRedirect } from '@/lib/redirects';
+
+export const prerender = false;
+
+const rule = findRedirect(Astro.url.pathname);
+if (rule) return Astro.redirect(rule.to, rule.status as 301 | 302);
+Astro.response.status = 404;
+---
+<NotFound />

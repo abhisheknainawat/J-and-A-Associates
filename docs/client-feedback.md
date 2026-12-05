@@ -65,7 +65,9 @@ Passwords must be 12+ characters and are stored as scrypt hashes.
   git-ignored.
 - The host must run the Node server with a **persistent disk** (a VPS, or a Node host
   with a volume). Static or serverless hosting alone would lose the file.
-- Serve over HTTPS. Back up the file privately. Mention website feedback in the Privacy
+- Serve over HTTPS on jandaassociates.in (or a host added with `ALLOWED_HOSTS` at build
+  time; see the README). On any other host the form and the admin sign-in are refused as
+  cross-site. Back up the file privately. Mention website feedback in the Privacy
   Notice before launch.
 
 ## Settings (.env)
