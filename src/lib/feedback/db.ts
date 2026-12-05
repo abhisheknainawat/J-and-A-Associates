@@ -73,7 +73,10 @@ function migrate(conn: DatabaseSync): void {
 }
 
 export function dbPath(): string {
-  return resolve(process.cwd(), process.env.FEEDBACK_DB_PATH || 'data/feedback.sqlite');
+  // Vercel functions can only write to /tmp, which is wiped whenever an instance
+  // is recycled: fine for a preview, not for keeping real feedback.
+  const fallback = process.env.VERCEL ? '/tmp/feedback.sqlite' : 'data/feedback.sqlite';
+  return resolve(process.cwd(), process.env.FEEDBACK_DB_PATH || fallback);
 }
 
 const g = globalThis as { __jaFeedbackDb?: DatabaseSync };

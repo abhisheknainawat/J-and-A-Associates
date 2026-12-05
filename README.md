@@ -49,6 +49,7 @@ Not deployed. Production deployment waits for partner approval.
 
 - Online meetings and feedback need the Node server: `node dist/server/entry.mjs` (set `PORT` and `HOST`), behind HTTPS, with a persistent disk for the feedback database.
 - The server trusts only the hosts in `security.allowedDomains` (`astro.config.mjs`): jandaassociates.in and www. For a staging host, build with `ALLOWED_HOSTS=staging.example.com`. A host not on the list gets every form POST refused as cross-site.
+- **Vercel:** `vercel.json` runs `npm run build:review` (marked noindex, shows "To confirm" items), because the production build stays blocked until the firm name is confirmed. On Vercel the config switches to `@astrojs/vercel` and trusts the deployment's `*.vercel.app` address. Feedback is stored in `/tmp` there, which Vercel wipes regularly, so submissions and admin accounts don't last; for real use, set `FEEDBACK_DB_PATH` on a host with a persistent disk, or move feedback to a hosted database.
 - Old-URL redirects live in `public/_redirects`. Netlify and Cloudflare Pages read that file directly; on the Node server the catch-all route `src/pages/[...path].astro` applies the same list.
 
 ## Docs
